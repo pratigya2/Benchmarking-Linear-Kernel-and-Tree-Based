@@ -1,0 +1,520 @@
+
+===== SLIDE 1
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | MAP 6114 MACHINE LEARNING · FALL 2026 · UNIVERSITY OF WEST FLORIDA
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,2184541) size=(10883392,1671108)
+     | Benchmarking Linear, Kernel and Tree-Based Classifiers for Predictive Maintenance
+  [4] AUTO_SHAPE (1) 'Text 2' pos=(812800,4015670) size=(10883392,299685)
+     | on imbalanced industrial sensor data (AI4I 2020)
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(812800,5359488) size=(10883392,208227)
+     | TEAM ALIENS
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(812800,5593115) size=(10883392,274285)
+     | Giorgio Bianchini · Pratigya Paudel · Jacopo Ghinato
+  NOTES: GIORGIO (about 35 seconds): Hello everyone, and welcome to the final presentation of Team Aliens for MAP 6114, Machine Learning. I am Giorgio Bianchini, and I am presenting with my teammates Pratigya Paudel and Jacopo Ghinato. Our project benchmarks eleven classifiers, from linear, kernel, instance-based, probabilistic and tree-based families, on a predictive maintenance task in which machine failures are rare. Each of us will present the part of the work that we led. I will start with the problem, the data and our research questions.
+
+===== SLIDE 2
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | PROBLEM
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097227) size=(10883392,416542)
+     | Predicting rare machine failures
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(831850,1742370) size=(0,551039)
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(973667,1742370) size=(3060700,332669)
+     | 3.39%
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(973667,2087739) size=(3060700,231069)
+     | of the 10,000 records are failures (339)
+  [7] AUTO_SHAPE (1) 'Shape 5' pos=(4409017,1742370) size=(0,756708)
+  [8] AUTO_SHAPE (1) 'Text 6' pos=(4550833,1742370) size=(3422385,332669)
+     | 96.6%
+  [9] AUTO_SHAPE (1) 'Text 7' pos=(4550833,2087739) size=(3422385,436739)
+     | accuracy of always predicting “no failure”, which detects none
+  [10] AUTO_SHAPE (1) 'Shape 8' pos=(8347869,1742370) size=(0,756708)
+  [11] AUTO_SHAPE (1) 'Text 9' pos=(8489686,1742370) size=(2940138,332669)
+     | 2.1–3.9%
+  [12] AUTO_SHAPE (1) 'Text 10' pos=(8489686,2087739) size=(2940138,436739)
+     | failure rate by product type (H lowest, L highest)
+  [13] AUTO_SHAPE (1) 'Shape 11' pos=(1524000,2727678) size=(9144000,2984500)
+  [14] PICTURE (13) 'Image 0' pos=(1536700,2740378) size=(9118600,2959100) img=(3569, 1165) sha=c06d7730
+  [15] AUTO_SHAPE (1) 'Shape 12' pos=(1530350,2734028) size=(9131300,2971800)
+  [16] AUTO_SHAPE (1) 'Text 13' pos=(812800,6268772) size=(1457748,208227)
+     | Giorgio Bianchini
+  [17] AUTO_SHAPE (1) 'Text 14' pos=(9712960,6268772) size=(1666240,208227)
+     | Team Aliens · 2 / 17
+  NOTES: GIORGIO (about 55 seconds): Predictive maintenance means using sensor data to anticipate a failure before it happens, so that maintenance can be planned instead of reacting to breakdowns. We study this problem on the AI4I 2020 Predictive Maintenance dataset from the UCI repository. It contains ten thousand records of a milling process, and only 339 of them are failures, which is 3.39 percent. This imbalance is the core difficulty. A model that always answers “no failure” reaches 96.6 percent accuracy, yet it never detects a single failure, so accuracy is useless here. On the right of the figure you can see that the failure rate also depends on the product type: low-quality L products fail most often, at 3.9 percent, and high-quality H products least often, at 2.1 percent.
+
+===== SLIDE 3
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | DATA · AI4I 2020 (UCI, CC BY 4.0)
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097228) size=(10883392,416542)
+     | Six inputs, one label, five failure modes
+  [4] AUTO_SHAPE (1) 'Text 2' pos=(812800,1742370) size=(10883392,274285)
+     | Inputs: product type (L / M / H), air temperature, process temperature, rotational speed, torque and tool wear.
+  [5] TABLE (19) 'Table 0' pos=(824089,2180343) size=(6846711,2018242)
+     T| Mode | Rule that generates the failure | Rows
+     T| HDF · heat dissipation | temperature difference < 8.6 K and speed < 1,380 rpm | 115
+     T| PWF · power | power < 3,500 W or > 9,000 W | 95
+     T| OSF · overstrain | wear × torque > 11,000–13,000 min·Nm (by type) | 98
+     T| TWF · tool wear | tool fails at a random wear time of 200–240 min | 46
+     T| RNF · random | 0.1% chance per process, whatever the inputs | 19
+  [6] AUTO_SHAPE (1) 'Shape 3' pos=(7975600,2169054) size=(3403600,980281)
+  [7] AUTO_SHAPE (1) 'Text 4' pos=(8153400,2321454) size=(3139440,238742)
+     | Flags removed
+  [8] AUTO_SHAPE (1) 'Text 5' pos=(8153400,2585597) size=(3139440,436739)
+     | The five mode flags reveal the label, so they are dropped before training.
+  [9] AUTO_SHAPE (1) 'Shape 6' pos=(7975600,3327135) size=(3403600,980281)
+  [10] AUTO_SHAPE (1) 'Text 7' pos=(8153400,3479535) size=(3139440,238742)
+     | Label noise
+  [11] AUTO_SHAPE (1) 'Text 8' pos=(8153400,3743678) size=(3139440,436739)
+     | 18 rows carry a flag but no failure, and all 18 are RNF. 9 failures carry no flag.
+  [12] AUTO_SHAPE (1) 'Text 9' pos=(812800,6268772) size=(1457748,208227)
+     | Giorgio Bianchini
+  [13] AUTO_SHAPE (1) 'Text 10' pos=(9711479,6268772) size=(1667722,208227)
+     | Team Aliens · 3 / 17
+  NOTES: GIORGIO (about 65 seconds): The dataset has six input variables: the product quality type, which is low, medium or high, and five process variables, which are air temperature, process temperature, rotational speed, torque and tool wear. Besides the binary target, the file also flags which of five failure modes caused each failure, and the documentation gives the rule behind each mode, as you can see in the table. For example, a heat dissipation failure happens when the difference between process and air temperature is below 8.6 kelvin and the rotational speed is below 1,380 rpm. Two details matter for our work. First, we removed the five flags before training, because they reveal the label. Second, while checking them we found some label noise: 18 rows carry a flag but are labelled as no failure, and all 18 of them are random failures, while 9 failures carry no flag at all.
+
+===== SLIDE 4
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | RESEARCH QUESTIONS
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097228) size=(10883392,416542)
+     | Three questions guided the benchmark
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(819150,1748720) size=(3373967,1792640)
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(1001889,1931459) size=(3098744,208227)
+     | RQ1 · COMPARISON
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(1001889,2190485) size=(3098744,1193535)
+     | How do linear, kernel, instance-based, probabilistic and tree-based classifiers compare at detecting the rare failure class?
+  [7] AUTO_SHAPE (1) 'Shape 5' pos=(4409017,1748720) size=(3373967,1559013)
+  [8] AUTO_SHAPE (1) 'Text 6' pos=(4591756,1931459) size=(3098744,208227)
+     | RQ2 · FEATURES
+  [9] AUTO_SHAPE (1) 'Text 7' pos=(4591756,2190485) size=(3098744,959908)
+     | Do interaction terms and PCA help the simpler, interpretable models close the gap to the ensembles?
+  [10] AUTO_SHAPE (1) 'Shape 8' pos=(7998883,1748720) size=(3373967,1325386)
+  [11] AUTO_SHAPE (1) 'Text 9' pos=(8181622,1931459) size=(3098744,208227)
+     | RQ3 · DRIVERS
+  [12] AUTO_SHAPE (1) 'Text 10' pos=(8181622,2190485) size=(3098744,726281)
+     | Which sensor variables matter most for failure, and do the model families agree?
+  [13] AUTO_SHAPE (1) 'Text 11' pos=(812800,3801711) size=(10883392,231069)
+     | Midterm hypotheses: tree ensembles best · interactions help linear models · Naive Bayes weakest · ROC-AUC less informative than PR-AUC.
+  [14] AUTO_SHAPE (1) 'Text 12' pos=(812800,6268774) size=(1457748,208227)
+     | Giorgio Bianchini
+  [15] AUTO_SHAPE (1) 'Text 13' pos=(9706399,6268774) size=(1672802,208227)
+     | Team Aliens · 4 / 17
+  NOTES: GIORGIO (about 45 seconds): These observations led to three research questions. RQ1 asks how the different families compare at detecting the rare failure class, when every model is tuned and evaluated with imbalance-aware metrics. RQ2 asks whether engineered features, namely pairwise interaction terms, and PCA help the simpler and more interpretable models close the gap to the ensembles. RQ3 asks which sensor variables are most associated with failure, and whether different model families agree on them. In our midterm report we expected tree ensembles to be the best, interactions to help the linear models, and Naive Bayes to be the weakest model. Now Pratigya will explain how we built the experiments.
+
+===== SLIDE 5
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | METHOD · PIPELINE
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097226) size=(10883392,416542)
+     | One leakage-free pipeline for all eleven models
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(819150,1748721) size=(1494367,2062956)
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(951089,1906057) size=(1281289,208227)
+     | 1
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(951089,2152386) size=(1281289,229835)
+     | Clean
+  [7] AUTO_SHAPE (1) 'Text 5' pos=(951089,2420320) size=(1281289,1053747)
+     | Drop the IDs and the five failure-mode flags, which leak the label
+  [8] PICTURE (13) 'Image 0' pos=(2357967,2684903) size=(228600,190500) img=(72, 60) sha=176dd649
+  [9] AUTO_SHAPE (1) 'Shape 6' pos=(2631017,1748721) size=(1494367,2062956)
+  [10] AUTO_SHAPE (1) 'Text 7' pos=(2762956,1906057) size=(1281289,208227)
+     | 2
+  [11] AUTO_SHAPE (1) 'Text 8' pos=(2762956,2152386) size=(1281289,229835)
+     | Split
+  [12] AUTO_SHAPE (1) 'Text 9' pos=(2762956,2420320) size=(1281289,1053747)
+     | Stratified 80/20, seed 42: 8,000 train (271 failures), 2,000 test (68)
+  [13] PICTURE (13) 'Image 1' pos=(4169833,2684903) size=(228600,190500) img=(72, 60) sha=176dd649
+  [14] AUTO_SHAPE (1) 'Shape 10' pos=(4442883,1748721) size=(1494367,2062956)
+  [15] AUTO_SHAPE (1) 'Text 11' pos=(4574822,1906057) size=(1281289,208227)
+     | 3
+  [16] AUTO_SHAPE (1) 'Text 12' pos=(4574822,2152386) size=(1281289,229835)
+     | Preprocess
+  [17] AUTO_SHAPE (1) 'Text 13' pos=(4574822,2420320) size=(1281289,1053747)
+     | One-hot type, scaling, pairwise interactions (27 features), optional PCA
+  [18] PICTURE (13) 'Image 2' pos=(5981700,2684903) size=(228600,190500) img=(72, 60) sha=176dd649
+  [19] AUTO_SHAPE (1) 'Shape 14' pos=(6254750,1748721) size=(1494367,2062956)
+  [20] AUTO_SHAPE (1) 'Text 15' pos=(6386689,1906057) size=(1281289,208227)
+     | 4
+  [21] AUTO_SHAPE (1) 'Text 16' pos=(6386689,2152386) size=(1281289,229835)
+     | Tune
+  [22] AUTO_SHAPE (1) 'Text 17' pos=(6386689,2420320) size=(1281289,1259417)
+     | Grid search, stratified 5-fold CV, scored by PR-AUC; balanced class weights
+  [23] PICTURE (13) 'Image 3' pos=(7793567,2684903) size=(228600,190500) img=(72, 60) sha=176dd649
+  [24] AUTO_SHAPE (1) 'Shape 18' pos=(8066617,1748721) size=(1494367,2062956)
+  [25] AUTO_SHAPE (1) 'Text 19' pos=(8198555,1906057) size=(1281289,208227)
+     | 5
+  [26] AUTO_SHAPE (1) 'Text 20' pos=(8198555,2152386) size=(1281289,229835)
+     | Threshold
+  [27] AUTO_SHAPE (1) 'Text 21' pos=(8198555,2420320) size=(1281289,1053747)
+     | Maximise F1 on out-of-fold training predictions, not 0.5
+  [28] PICTURE (13) 'Image 4' pos=(9605433,2684903) size=(228600,190500) img=(72, 60) sha=176dd649
+  [29] AUTO_SHAPE (1) 'Shape 22' pos=(9878483,1748721) size=(1494367,2062956)
+  [30] AUTO_SHAPE (1) 'Text 23' pos=(10010422,1906057) size=(1281289,208227)
+     | 6
+  [31] AUTO_SHAPE (1) 'Text 24' pos=(10010422,2152386) size=(1281289,229835)
+     | Test once
+  [32] AUTO_SHAPE (1) 'Text 25' pos=(10010422,2420320) size=(1281289,1053747)
+     | PR-AUC with bootstrap CI, ROC-AUC, macro-F1, confusion matrix
+  [33] AUTO_SHAPE (1) 'Shape 26' pos=(812800,4072027) size=(10566400,774612)
+  [34] AUTO_SHAPE (1) 'Text 27' pos=(990600,4224427) size=(10388600,238742)
+     | Steps 3–4 are one scikit-learn Pipeline
+  [35] AUTO_SHAPE (1) 'Text 28' pos=(990600,4488569) size=(10388600,231069)
+     | Encoding, scaling, interactions, PCA and the classifier are refitted inside every CV fold, so no validation or test information reaches training.
+  [36] AUTO_SHAPE (1) 'Text 29' pos=(812800,6268774) size=(1351174,208227)
+     | Pratigya Paudel
+  [37] AUTO_SHAPE (1) 'Text 30' pos=(9716029,6268774) size=(1663171,208227)
+     | Team Aliens · 5 / 17
+  NOTES: PRATIGYA (about 75 seconds): Thank you, Giorgio. This is our experimental pipeline, from left to right. First, we clean the data by dropping the identifiers and the five failure-mode flags, because they leak the label. Second, we make a stratified 80/20 split with seed 42, which gives 8,000 training rows with 271 failures and 2,000 test rows with 68 failures. Third, preprocessing: we one-hot encode the product type, standardise the variables, add all pairwise interaction terms, which gives 27 features, and optionally apply PCA. Fourth, we tune each model with a grid search over stratified five-fold cross-validation, scored by PR-AUC, and we handle the imbalance with balanced class weights. Fifth, instead of the default cut-off of 0.5, we choose the decision threshold that maximises F1 on out-of-fold training predictions. Finally, we evaluate each model only once on the test set. Importantly, all the preprocessing steps and the classifier form a single scikit-learn pipeline, refitted inside every fold, so no information from the validation or test data leaks into training.
+
+===== SLIDE 6
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | METHOD · MODELS
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097226) size=(10883392,416542)
+     | Eleven classifiers from four families
+  [4] TABLE (19) 'Table 0' pos=(824089,1753660) size=(10555111,4036483)
+     T| Family | Model | Setting selected by the grid search
+     T| Linear | Logistic regression, L2 | C = 10
+     T|  | Logistic regression, L1 | C = 1 (liblinear)
+     T|  | Logistic regression, elastic net | C = 100, l1_ratio = 0.8 (saga)
+     T|  | Linear SVM | C = 1
+     T| Kernel / instance-based | RBF SVM | C = 10, γ = 0.01
+     T|  | k-nearest neighbours | k = 31, distance weighting
+     T| Probabilistic | Gaussian Naive Bayes | var_smoothing = 1e-15
+     T| Tree-based | Decision tree | no depth limit, min_samples_leaf = 10
+     T|  | Random forest | 300 trees, no depth limit
+     T|  | Gradient boosting | 500 trees, depth 7, learning rate 0.1
+     T|  | XGBoost | 300 trees, depth 9, learning rate 0.1
+  [5] AUTO_SHAPE (1) 'Text 2' pos=(812800,5917143) size=(10883392,231069)
+     | Imbalance: balanced class weights (failure weight ≈ 14.8), balanced sample weights for gradient boosting, scale_pos_weight for XGBoost.
+  [6] AUTO_SHAPE (1) 'Text 3' pos=(812800,6268774) size=(1351174,208227)
+     | Pratigya Paudel
+  [7] AUTO_SHAPE (1) 'Text 4' pos=(9711055,6268774) size=(1668145,208227)
+     | Team Aliens · 6 / 17
+  NOTES: PRATIGYA (about 60 seconds): We compared eleven models. In the linear family there are three logistic regressions, with L2, L1 and elastic-net penalties, and a linear SVM. Then we have an RBF-kernel SVM and k-nearest neighbours, Gaussian Naive Bayes as the probabilistic model, and four tree-based models: a decision tree, a random forest, gradient boosting and XGBoost. The table shows the hyperparameters selected by the grid search. For the imbalance, every model that accepts class weights uses balanced weights, which give a failure about 14.8 times the weight of a normal row. Gradient boosting receives the same balance through sample weights, and XGBoost through its scale_pos_weight parameter. The full run takes about 40 minutes on an Apple M3 laptop and can be reproduced from our repository.
+
+===== SLIDE 7
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | METHOD · EVALUATION
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097226) size=(10883392,416542)
+     | Why PR-AUC, not accuracy or ROC-AUC
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(831850,1742371) size=(0,551039)
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(973667,1742371) size=(4868333,332669)
+     | 96.6%
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(973667,2087739) size=(4868333,231069)
+     | Accuracy of a model that never predicts a failure
+  [7] AUTO_SHAPE (1) 'Shape 5' pos=(831850,2522007) size=(0,756708)
+  [8] AUTO_SHAPE (1) 'Text 6' pos=(973667,2522007) size=(4868333,332669)
+     | 0.886 – 0.975
+  [9] AUTO_SHAPE (1) 'Text 7' pos=(973667,2867378) size=(4868333,436739)
+     | ROC-AUC of all 11 models: true negatives dominate, so every model looks good
+  [10] AUTO_SHAPE (1) 'Shape 8' pos=(831850,3507318) size=(0,551039)
+  [11] AUTO_SHAPE (1) 'Text 9' pos=(973667,3507318) size=(4868333,332669)
+     | 0.181 – 0.802
+  [12] AUTO_SHAPE (1) 'Text 10' pos=(973667,3852686) size=(4868333,231069)
+     | PR-AUC of the same models, against a random baseline of 0.034
+  [13] AUTO_SHAPE (1) 'Shape 11' pos=(6096000,1742371) size=(5283200,3937000)
+  [14] PICTURE (13) 'Image 0' pos=(6108700,1755071) size=(5257800,3911600) img=(2370, 1768) sha=ce49f22b
+  [15] AUTO_SHAPE (1) 'Shape 12' pos=(6102350,1748721) size=(5270500,3924300)
+  [16] AUTO_SHAPE (1) 'Text 13' pos=(812800,6268774) size=(1361652,208227)
+     | Jacopo Ghinato
+  [17] AUTO_SHAPE (1) 'Text 14' pos=(9721004,6268774) size=(1658197,208227)
+     | Team Aliens · 7 / 17
+  NOTES: JACOPO (about 55 seconds): Thank you, Pratigya. Before the results, a word on how we measure them. Because only 3.4 percent of the rows are failures, accuracy rewards a model that never predicts a failure. ROC-AUC is better, but it is still dominated by the very large number of true negatives: on our test set all eleven models have a ROC-AUC between 0.886 and 0.975, so they all look good. PR-AUC, also called average precision, focuses on the failure class, because it combines precision and recall on the failures. Here the same models range from 0.181 to 0.802, against a random baseline of only 0.034. This is why PR-AUC is our primary metric, both for tuning and for the final comparison, as Saito and Rehmsmeier recommend for imbalanced data.
+
+===== SLIDE 8
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | KEY RESULT 1 · RQ1
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097226) size=(10883392,416542)
+     | Boosted trees lead, with the top two tied
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(812800,1742371) size=(6604000,3276600)
+  [5] PICTURE (13) 'Image 0' pos=(825500,1755071) size=(6578600,3251200) img=(2960, 1468) sha=b95cc9c0
+  [6] AUTO_SHAPE (1) 'Shape 3' pos=(819150,1748721) size=(6591300,3263900)
+  [7] AUTO_SHAPE (1) 'Shape 4' pos=(7740650,1742371) size=(0,756708)
+  [8] AUTO_SHAPE (1) 'Text 5' pos=(7882467,1742371) size=(3547533,332669)
+     | 0.802 vs 0.798
+  [9] AUTO_SHAPE (1) 'Text 6' pos=(7882467,2087739) size=(3547533,436739)
+     | XGBoost and gradient boosting: tied (Holm p = 0.41)
+  [10] AUTO_SHAPE (1) 'Shape 7' pos=(7740650,2689578) size=(0,756708)
+  [11] AUTO_SHAPE (1) 'Text 8' pos=(7882467,2689578) size=(3547533,332669)
+     | 0.763
+  [12] AUTO_SHAPE (1) 'Text 9' pos=(7882467,3034947) size=(3547533,436739)
+     | Random forest: not significantly lower after Holm (p = 0.080)
+  [13] AUTO_SHAPE (1) 'Shape 10' pos=(7740650,3636786) size=(0,756708)
+  [14] AUTO_SHAPE (1) 'Text 11' pos=(7882467,3636786) size=(3547533,332669)
+     | 8 of 11
+  [15] AUTO_SHAPE (1) 'Text 12' pos=(7882467,3982157) size=(3547533,436739)
+     | models significantly below XGBoost (Holm p ≤ 0.015)
+  [16] AUTO_SHAPE (1) 'Text 13' pos=(812800,5196768) size=(10883392,436739)
+     | 95% CIs from 2,000 bootstrap resamples (XGBoost 0.708–0.885). At their thresholds, gradient boosting catches 53 of 68 failures with 16 false alarms; XGBoost catches 47 with 7.
+  [17] AUTO_SHAPE (1) 'Text 14' pos=(812800,6268771) size=(1361652,208227)
+     | Jacopo Ghinato
+  [18] AUTO_SHAPE (1) 'Text 15' pos=(9711373,6268771) size=(1667827,208227)
+     | Team Aliens · 8 / 17
+  NOTES: JACOPO (about 70 seconds): Our first key result answers RQ1. On the test set, XGBoost reaches a PR-AUC of 0.802 and gradient boosting 0.798, followed by random forest at 0.763. To check whether these gaps are real, we computed 95 percent bootstrap confidence intervals and paired bootstrap tests of XGBoost against every other model, with a Holm correction for the ten comparisons. XGBoost and gradient boosting are statistically tied, with an adjusted p-value of 0.41, and random forest is not significantly lower after the correction. The other eight models are all significantly worse. The two boosted models also behave differently at their thresholds: gradient boosting catches more failures, 53 against 47, while XGBoost raises fewer false alarms, 7 against 16. So the choice between them depends on whether a missed failure or a false alarm costs more.
+
+===== SLIDE 9
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | KEY RESULT 2 · RQ2
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097229) size=(10883392,416542)
+     | Interactions help linear models only; PCA hurts
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(812800,1742368) size=(4572000,3924300)
+  [5] PICTURE (13) 'Image 0' pos=(825500,1755068) size=(4546600,3898900) img=(2600, 2232) sha=67a4588b
+  [6] AUTO_SHAPE (1) 'Shape 3' pos=(819150,1748718) size=(4559300,3911600)
+  [7] AUTO_SHAPE (1) 'Shape 4' pos=(5708650,1742368) size=(0,756708)
+  [8] AUTO_SHAPE (1) 'Text 5' pos=(5850467,1742368) size=(5579533,332669)
+     | +0.06
+  [9] AUTO_SHAPE (1) 'Text 6' pos=(5850467,2087742) size=(5579533,436739)
+     | Interactions lift the four linear models from about 0.44 to 0.51, and XGBoost by 0.014
+  [10] AUTO_SHAPE (1) 'Shape 7' pos=(5708650,2689578) size=(0,756708)
+  [11] AUTO_SHAPE (1) 'Text 8' pos=(5850467,2689578) size=(5579533,332669)
+     | 6 of 11
+  [12] AUTO_SHAPE (1) 'Text 9' pos=(5850467,3034947) size=(5579533,436739)
+     | models score lower with interactions: k-NN, Naive Bayes, the decision tree and gradient boosting lose the most
+  [13] AUTO_SHAPE (1) 'Shape 10' pos=(5708650,3636789) size=(0,756708)
+  [14] AUTO_SHAPE (1) 'Text 11' pos=(5850467,3636789) size=(5579533,332669)
+     | 10 of 11
+  [15] AUTO_SHAPE (1) 'Text 12' pos=(5850467,3982157) size=(5579533,436739)
+     | models lose with PCA at 95% variance (−0.011 to −0.260); only Naive Bayes gains (+0.061)
+  [16] AUTO_SHAPE (1) 'Shape 13' pos=(5708650,4583993) size=(0,551039)
+  [17] AUTO_SHAPE (1) 'Text 14' pos=(5850467,4583993) size=(5579533,332669)
+     | 0.51 vs 0.80
+  [18] AUTO_SHAPE (1) 'Text 15' pos=(5850467,4929367) size=(5579533,231069)
+     | Linear models stay far below the boosted ensembles
+  [19] AUTO_SHAPE (1) 'Text 16' pos=(812800,6268771) size=(1351174,208227)
+     | Pratigya Paudel
+  [20] AUTO_SHAPE (1) 'Text 17' pos=(9711055,6268771) size=(1668145,208227)
+     | Team Aliens · 9 / 17
+  NOTES: PRATIGYA (about 70 seconds): The second key result answers RQ2. In this ablation every model was re-tuned with four preprocessing set-ups: scaling only, with interaction terms, with PCA only, and with both. The values are cross-validated PR-AUC, the mean and standard deviation over the five folds. Interaction terms help the four linear models by about 0.06, from around 0.44 to 0.51, and they also help XGBoost slightly. However, they lower the other six models, especially k-NN, Naive Bayes, the decision tree and gradient boosting. Even with the interactions, the linear models stay far below the ensembles, at 0.51 against about 0.80. PCA, keeping 95 percent of the variance, lowers the score of ten of the eleven models; the only exception is Naive Bayes, probably because PCA removes the correlation between its inputs. So feature engineering narrows the gap only a little, and PCA does not help.
+
+===== SLIDE 10
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | IMBALANCE HANDLING
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097229) size=(10883392,416542)
+     | SMOTE does not beat class weighting
+  [4] TABLE (19) 'Table 0' pos=(824089,1753657) size=(10555111,1681868)
+     T| Model | Class weighting | SMOTE | Δ (SMOTE − weighting)
+     T| Logistic regression L2 | 0.509 ± 0.059 | 0.515 ± 0.054 | +0.006
+     T| Random forest | 0.744 ± 0.040 | 0.728 ± 0.019 | −0.016
+     T| Gradient boosting | 0.767 ± 0.048 | 0.759 ± 0.037 | −0.008
+     T| XGBoost | 0.804 ± 0.035 | 0.783 ± 0.026 | −0.021
+  [5] AUTO_SHAPE (1) 'Text 2' pos=(812800,3562530) size=(10883392,231069)
+     | Cross-validated PR-AUC, mean ± std over 5 folds; same grids and folds for both. SMOTE runs after scaling and before the interaction terms.
+  [6] AUTO_SHAPE (1) 'Shape 3' pos=(812800,5067387) size=(10566400,774612)
+  [7] AUTO_SHAPE (1) 'Text 4' pos=(990600,5219787) size=(10388600,238742)
+     | Takeaway
+  [8] AUTO_SHAPE (1) 'Text 5' pos=(990600,5483932) size=(10388600,231069)
+     | Every difference is smaller than one fold standard deviation, so the simpler and cheaper class weighting is enough.
+  [9] AUTO_SHAPE (1) 'Text 6' pos=(812800,6268771) size=(1351174,208227)
+     | Pratigya Paudel
+  [10] AUTO_SHAPE (1) 'Text 7' pos=(9634749,6268771) size=(1744451,208227)
+     | Team Aliens · 10 / 17
+  NOTES: PRATIGYA (about 45 seconds): We also compared SMOTE oversampling with class weighting on four representative models, using the same grids and the same folds. SMOTE was applied after scaling and before the interaction terms. It gives a tiny gain for logistic regression, plus 0.006, and small losses for the three ensembles, down to minus 0.021 for XGBoost. All these differences are smaller than one fold standard deviation. So, in our setting, synthetic oversampling does not beat simple class weighting, which is also cheaper. Now Giorgio will discuss the linear models in more detail.
+
+===== SLIDE 11
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | LINEAR MODELS AND NAIVE BAYES
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097229) size=(10883392,416542)
+     | L1 gave almost no sparsity at the selected C
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(2159000,1742368) size=(7874000,3054350)
+  [5] PICTURE (13) 'Image 0' pos=(2171700,1755068) size=(7848600,3028950) img=(4168, 1618) sha=e68f4e5c
+  [6] AUTO_SHAPE (1) 'Shape 3' pos=(2165350,1748718) size=(7861300,3041650)
+  [7] AUTO_SHAPE (1) 'Shape 4' pos=(831850,4974518) size=(0,411339)
+  [8] AUTO_SHAPE (1) 'Text 5' pos=(973667,4974518) size=(3287691,436739)
+     | 1 of 27 coefficients set to zero by L1 at C = 1; half are zero only at C = 0.011
+  [9] AUTO_SHAPE (1) 'Shape 6' pos=(4438650,4974518) size=(0,411339)
+  [10] AUTO_SHAPE (1) 'Text 7' pos=(4580467,4974518) size=(3287691,436739)
+     | 55 of 75 elastic-net CV fits hit the iteration limit with balanced weights
+  [11] AUTO_SHAPE (1) 'Shape 8' pos=(8045450,4974518) size=(0,617008)
+  [12] AUTO_SHAPE (1) 'Text 9' pos=(8187267,4974518) size=(3287691,642408)
+     | r = 0.88 between air and process temperature, so Naive Bayes finds only 8 of 29 HDF failures
+  [13] AUTO_SHAPE (1) 'Text 10' pos=(812800,6268771) size=(1457748,208227)
+     | Giorgio Bianchini
+  [14] AUTO_SHAPE (1) 'Text 11' pos=(9675707,6268771) size=(1703493,208227)
+     | Team Aliens · 11 / 17
+  NOTES: GIORGIO (about 75 seconds): Thanks, Pratigya. I analysed the linear models and Naive Bayes more closely. In the midterm we expected the L1 penalty to perform built-in feature selection. This plot shows the L1 regularisation path: on the left, how the coefficients change as the regularisation becomes weaker, and on the right, how many coefficients are not zero. At the value chosen by cross-validation, C equal to 1, L1 removes only one of the 27 features, and the three logistic regressions end up with very similar coefficients. Sparsity appears only with much stronger regularisation; for example, about half of the coefficients are zero at C equal to 0.011. We also found that the elastic-net model does not converge with balanced class weights: 55 of its 75 cross-validation fits hit the iteration limit. Finally, Naive Bayes is the weakest model, because air and process temperature are strongly correlated, with r equal to 0.88, which violates its independence assumption. As a result, it detects only 8 of the 29 heat-dissipation failures, which depend exactly on the difference between these two temperatures.
+
+===== SLIDE 12
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | KEY RESULT 3 · ERROR ANALYSIS
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097229) size=(10883392,416542)
+     | Tool-wear failures are missed by every model
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(812800,1742368) size=(5397500,3924300)
+  [5] PICTURE (13) 'Image 0' pos=(825500,1755068) size=(5372100,3898900) img=(2840, 2065) sha=2560bc4e
+  [6] AUTO_SHAPE (1) 'Shape 3' pos=(819150,1748718) size=(5384800,3911600)
+  [7] AUTO_SHAPE (1) 'Shape 4' pos=(6534150,1742368) size=(0,551039)
+  [8] AUTO_SHAPE (1) 'Text 5' pos=(6675967,1742368) size=(4754033,332669)
+     | 0.0 – 0.3
+  [9] AUTO_SHAPE (1) 'Text 6' pos=(6675967,2087742) size=(4754033,231069)
+     | TWF recall for all 11 models; the boosted models catch 1 of 10
+  [10] AUTO_SHAPE (1) 'Shape 7' pos=(6534150,2483910) size=(0,756708)
+  [11] AUTO_SHAPE (1) 'Text 8' pos=(6675967,2483910) size=(4754033,332669)
+     | 16 / 16
+  [12] AUTO_SHAPE (1) 'Text 9' pos=(6675967,2829278) size=(4754033,436739)
+     | OSF failures caught by XGBoost, gradient boosting and random forest
+  [13] AUTO_SHAPE (1) 'Shape 10' pos=(6534150,3431115) size=(0,551039)
+  [14] AUTO_SHAPE (1) 'Text 11' pos=(6675967,3431115) size=(4754033,332669)
+     | 9 of 21 · 9 of 15
+  [15] AUTO_SHAPE (1) 'Text 12' pos=(6675967,3776489) size=(4754033,231069)
+     | missed failures of XGBoost and gradient boosting that are TWF
+  [16] AUTO_SHAPE (1) 'Shape 13' pos=(6534150,4172657) size=(0,411339)
+  [17] AUTO_SHAPE (1) 'Text 14' pos=(6675967,4172657) size=(4844330,436739)
+     | Why: a tool fails at a random wear time between 200 and 240 min, so tool wear alone cannot time it.
+  [18] AUTO_SHAPE (1) 'Text 15' pos=(812800,6268771) size=(1361652,208227)
+     | Jacopo Ghinato
+  [19] AUTO_SHAPE (1) 'Text 16' pos=(9638559,6268771) size=(1740641,208227)
+     | Team Aliens · 12 / 17
+  NOTES: JACOPO (about 70 seconds): Our third key result comes from the error analysis by failure mode. After training, we joined the failure-mode flags back to the test predictions and computed the recall for each mode. Overstrain failures are easy: XGBoost, gradient boosting and random forest detect all 16 of them. Tool-wear failures are the opposite: every model has a recall between 0 and 0.3, and the boosted models detect only 1 of 10. Tool-wear failures account for 9 of the 21 failures missed by XGBoost and 9 of the 15 missed by gradient boosting. This is consistent with how the data was generated: a tool fails at a random wear time between 200 and 240 minutes, so tool wear alone cannot tell when the failure will happen. Random failures could not be evaluated, because there are none in the test set.
+
+===== SLIDE 13
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | RQ3 · FEATURE IMPORTANCE
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097229) size=(10883392,416542)
+     | Model families disagree on what matters
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(812800,1742368) size=(7302500,3054350)
+  [5] PICTURE (13) 'Image 0' pos=(825500,1755068) size=(7277100,3028950) img=(3869, 1617) sha=793a9e26
+  [6] AUTO_SHAPE (1) 'Shape 3' pos=(819150,1748718) size=(7289800,3041650)
+  [7] AUTO_SHAPE (1) 'Shape 4' pos=(8439150,1742368) size=(0,411339)
+  [8] AUTO_SHAPE (1) 'Text 5' pos=(8580967,1742368) size=(2882180,436739)
+     | Torque ranks first for k-NN, Naive Bayes and all four tree models
+  [9] AUTO_SHAPE (1) 'Shape 6' pos=(8439150,2331510) size=(0,411339)
+  [10] AUTO_SHAPE (1) 'Text 7' pos=(8580967,2331510) size=(2882180,436739)
+     | Air temperature ranks first for all linear models and the RBF SVM
+  [11] AUTO_SHAPE (1) 'Shape 8' pos=(8439150,2920647) size=(0,411339)
+  [12] AUTO_SHAPE (1) 'Text 9' pos=(8580967,2920647) size=(2882180,436739)
+     | Spearman ρ: 0.93 within linear, 0.93 within trees, 0.47 linear vs trees
+  [13] AUTO_SHAPE (1) 'Shape 10' pos=(8439150,3509789) size=(0,411339)
+  [14] AUTO_SHAPE (1) 'Text 11' pos=(8580967,3509789) size=(2882180,436739)
+     | Tool wear has median rank 5 of 6; type ranks last almost everywhere
+  [15] AUTO_SHAPE (1) 'Text 12' pos=(812800,4974518) size=(10883392,231069)
+     | Permutation importance of the six original variables through the whole pipeline, test set, average-precision scoring, 10 repeats.
+  [16] AUTO_SHAPE (1) 'Text 13' pos=(812800,6268771) size=(2974869,208227)
+     | Jacopo Ghinato · Giorgio Bianchini
+  [17] AUTO_SHAPE (1) 'Text 14' pos=(9637184,6268771) size=(1742017,208227)
+     | Team Aliens · 13 / 17
+  NOTES: JACOPO (about 30 seconds): For RQ3 we measured the permutation importance of the six original variables for every model, through the whole pipeline, on the test set. Torque is the most important variable for k-NN, Naive Bayes and all four tree models, while air temperature comes first for all the linear models and for the RBF SVM. GIORGIO (about 35 seconds): When we compare the rankings with the Spearman correlation, models agree strongly within the same family, about 0.93 for both linear and tree models, but much less across families, with a mean of 0.47 between linear and tree models. A plausible explanation is that linear models can represent the temperature difference behind heat-dissipation failures, while trees capture threshold rules on torque. Tool wear has a median rank of only 5, which matches the low recall on tool-wear failures.
+
+===== SLIDE 14
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | LIMITATIONS AND FUTURE WORK
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097229) size=(10883392,416542)
+     | What limits these results, and what comes next
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(819150,1748718) size=(5143500,2648391)
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(1001889,1931460) size=(4921363,259027)
+     | Limitations
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(1036433,2241283) size=(4881104,1909586)
+     | Only 68 test failures: the 95% CIs are about 0.18 wide
+     | Synthetic data, with label noise in the RNF flags
+     | One interaction set-up for all models, although k-NN, Naive Bayes, the decision tree and gradient boosting score higher without it
+     | Elastic net does not converge; balanced weights lower gradient boosting’s CV score (0.819 → 0.765)
+  [7] AUTO_SHAPE (1) 'Shape 5' pos=(6229350,1748718) size=(5143500,2186252)
+  [8] AUTO_SHAPE (1) 'Text 6' pos=(6412089,1931460) size=(4921363,259027)
+     | Future work
+  [9] AUTO_SHAPE (1) 'Text 7' pos=(6446633,2241283) size=(4881104,1447447)
+     | Model each failure mode separately, starting with tool wear
+     | Choose preprocessing per model, using the ablation
+     | Set thresholds from real maintenance costs
+     | Validate on real, time-ordered plant data
+  [10] AUTO_SHAPE (1) 'Text 8' pos=(812800,6268771) size=(1351174,208227)
+     | Pratigya Paudel
+  [11] AUTO_SHAPE (1) 'Text 9' pos=(9631998,6268771) size=(1747203,208227)
+     | Team Aliens · 14 / 17
+  NOTES: PRATIGYA (about 55 seconds): Our study has some limitations. First, the test set contains only 68 failures, so the 95 percent confidence intervals are about 0.18 wide. Second, the data is synthetic and contains some label noise in the random-failure flags. Third, we used the same interaction set-up for every model, although the ablation shows that k-NN, Naive Bayes, the decision tree and gradient boosting do better without it. Fourth, the elastic net did not converge, and the balanced weights lowered the cross-validated score of gradient boosting from 0.819 to 0.765. For future work, we would model each failure mode separately, starting with tool wear, choose the preprocessing for each model based on the ablation, set the decision thresholds from real maintenance costs, and validate the approach on real, time-ordered plant data.
+
+===== SLIDE 15
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | CONCLUSIONS
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097229) size=(10883392,416542)
+     | What we learned
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(812800,1748718) size=(10566400,0)
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(812800,1973790) size=(812800,208227)
+     | RQ1
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(1778000,1906060) size=(9652000,573969)
+     | Boosted trees detect rare failures best (XGBoost 0.802, gradient boosting 0.798, tied); ROC-AUC hides the gap that PR-AUC shows.
+  [7] AUTO_SHAPE (1) 'Shape 5' pos=(812800,2613378) size=(10566400,0)
+  [8] AUTO_SHAPE (1) 'Text 6' pos=(812800,2838450) size=(812800,208227)
+     | RQ2
+  [9] AUTO_SHAPE (1) 'Text 7' pos=(1778000,2770715) size=(9652000,573969)
+     | Interactions lift only the linear models, which stay at 0.51; PCA hurts 10 of 11 models; SMOTE does not beat class weights.
+  [10] AUTO_SHAPE (1) 'Shape 8' pos=(812800,3478039) size=(10566400,0)
+  [11] AUTO_SHAPE (1) 'Text 9' pos=(812800,3703110) size=(812800,208227)
+     | RQ3
+  [12] AUTO_SHAPE (1) 'Text 10' pos=(1778000,3635375) size=(9652000,573969)
+     | Families rely on different variables (trees on torque, linear models on air temperature), and no model handles tool-wear failures.
+  [13] AUTO_SHAPE (1) 'Text 11' pos=(812800,5227464) size=(10883392,639939)
+     | Judge rare-failure detectors by PR-AUC and recall per failure mode, not by accuracy.
+  [14] AUTO_SHAPE (1) 'Text 12' pos=(812800,6268771) size=(1361652,208227)
+     | Jacopo Ghinato
+  [15] AUTO_SHAPE (1) 'Text 13' pos=(9641629,6268771) size=(1737572,208227)
+     | Team Aliens · 15 / 17
+  NOTES: JACOPO (about 50 seconds): To conclude. For RQ1, boosted trees are the best detectors of rare failures, with XGBoost and gradient boosting statistically tied, and ROC-AUC hides most of the differences that PR-AUC reveals. For RQ2, interaction terms help only the linear models, which still stay far below the ensembles; PCA hurts almost every model, and SMOTE does not beat class weighting. For RQ3, the model families rely on different variables, torque for the trees and air temperature for the linear models, and no model handles tool-wear failures. Our main message is that detectors of rare failures should be judged with PR-AUC and with recall for each failure mode, not with accuracy.
+
+===== SLIDE 16
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | TEAM CONTRIBUTIONS
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097229) size=(10883392,416542)
+     | Who did what
+  [4] AUTO_SHAPE (1) 'Shape 2' pos=(819150,1748718) size=(3373967,1939837)
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(1001889,1931454) size=(3098744,259027)
+     | Giorgio Bianchini
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(1001889,2241290) size=(3098744,848078)
+     | Data cleaning, exploratory analysis, preprocessing pipeline (encoding, scaling, interactions, PCA variance analysis), coefficient analysis
+  [7] AUTO_SHAPE (1) 'Text 5' pos=(1001889,3140162) size=(3098744,391054)
+     | LOGREG L1 · L2 · ELASTIC NET · GAUSSIAN NB
+  [8] AUTO_SHAPE (1) 'Shape 6' pos=(4409017,1748718) size=(3373967,1551340)
+  [9] AUTO_SHAPE (1) 'Text 7' pos=(4591756,1931454) size=(3098744,259027)
+     | Pratigya Paudel
+  [10] AUTO_SHAPE (1) 'Text 8' pos=(4591756,2241290) size=(3098744,642408)
+     | Cross-validation and tuning framework, threshold selection, interaction and PCA ablation, SMOTE comparison
+  [11] AUTO_SHAPE (1) 'Text 9' pos=(4591756,2934494) size=(3098744,208227)
+     | LINEAR SVM · RBF SVM · K-NN
+  [12] AUTO_SHAPE (1) 'Shape 10' pos=(7998883,1748718) size=(3373967,1939837)
+  [13] AUTO_SHAPE (1) 'Text 11' pos=(8181622,1931454) size=(3098744,259027)
+     | Jacopo Ghinato
+  [14] AUTO_SHAPE (1) 'Text 12' pos=(8181622,2241290) size=(3098744,848078)
+     | Evaluation and interpretation module: PR and ROC curves, confusion matrices, importances, significance tests, error analysis
+  [15] AUTO_SHAPE (1) 'Text 13' pos=(8181622,3140162) size=(3098744,391054)
+     | DECISION TREE · RANDOM FOREST · GB · XGBOOST
+  [16] AUTO_SHAPE (1) 'Text 14' pos=(812800,3923506) size=(10883392,274285)
+     | Together: literature review, weekly meetings, code review through pull requests, final comparison and this presentation.
+  [17] AUTO_SHAPE (1) 'Text 15' pos=(812800,4273996) size=(10883392,231069)
+     | As agreed by the whole team, the code was written with the help of an AI coding assistant (Claude Code); each report documents this use.
+  [18] AUTO_SHAPE (1) 'Text 16' pos=(812800,6268777) size=(1575647,208227)
+     | All three members
+  [19] AUTO_SHAPE (1) 'Text 17' pos=(9636654,6268777) size=(1742546,208227)
+     | Team Aliens · 16 / 17
+  NOTES: GIORGIO (about 15 seconds): I was responsible for data cleaning, the exploratory analysis and the preprocessing pipeline, including the PCA variance analysis, and for the logistic regression and Naive Bayes models and their coefficient analysis. PRATIGYA (about 15 seconds): I built the cross-validation and tuning framework and the threshold selection, ran the interaction and PCA ablation and the SMOTE comparison, and was responsible for the two SVMs and k-NN. JACOPO (about 15 seconds): I built the evaluation and interpretation module, with the curves, confusion matrices, feature importances, significance tests and error analysis, and I was responsible for the four tree-based models. GIORGIO (about 15 seconds): Together we did the literature review, met every week, reviewed each other’s code through pull requests, and prepared this presentation. As agreed by the whole team, the code was written with the help of an AI coding assistant, Claude Code, and each of our reports documents this.
+
+===== SLIDE 17
+  [2] AUTO_SHAPE (1) 'Text 0' pos=(812800,812800) size=(10883392,208227)
+     | REFERENCES
+  [3] PLACEHOLDER (14) 'Text 1' pos=(812800,1097223) size=(10883392,416542)
+     | Thank you
+  [4] AUTO_SHAPE (1) 'Text 2' pos=(812800,1742368) size=(5284724,421569)
+     | [1] Zonta et al. (2020). Predictive maintenance in Industry 4.0: a systematic literature review. Comput. Ind. Eng., 150, 106889.
+  [5] AUTO_SHAPE (1) 'Text 3' pos=(812800,2227436) size=(5284724,619654)
+     | [2] Carvalho et al. (2019). A systematic literature review of machine learning methods applied to predictive maintenance. Comput. Ind. Eng., 137, 106024.
+  [6] AUTO_SHAPE (1) 'Text 4' pos=(812800,2910594) size=(5284724,421569)
+     | [3] Matzka (2020). Explainable artificial intelligence for predictive maintenance applications. Proc. AI4I 2020, IEEE, 69–74.
+  [7] AUTO_SHAPE (1) 'Text 5' pos=(812800,3395663) size=(5284724,421569)
+     | [4] UCI ML Repository. AI4I 2020 Predictive Maintenance Dataset. doi:10.24432/C5HS5C (CC BY 4.0).
+  [8] AUTO_SHAPE (1) 'Text 6' pos=(812800,3880731) size=(5284724,619654)
+     | [5] Susto et al. (2015). Machine learning for predictive maintenance: a multiple classifier approach. IEEE Trans. Ind. Informatics, 11(3), 812–820.
+  [9] AUTO_SHAPE (1) 'Text 7' pos=(812800,4563889) size=(5284724,421569)
+     | [6] He & Garcia (2009). Learning from imbalanced data. IEEE TKDE, 21(9), 1263–1284.
+  [10] AUTO_SHAPE (1) 'Text 8' pos=(812800,5048957) size=(5284724,421569)
+     | [7] Chawla et al. (2002). SMOTE: synthetic minority over-sampling technique. JAIR, 16, 321–357.
+  [11] AUTO_SHAPE (1) 'Text 9' pos=(6248400,1742368) size=(5284724,619654)
+     | [8] Saito & Rehmsmeier (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3), e0118432.
+  [12] AUTO_SHAPE (1) 'Text 10' pos=(6248400,2425526) size=(5284724,421569)
+     | [9] Zou & Hastie (2005). Regularization and variable selection via the elastic net. J. R. Stat. Soc. B, 67(2), 301–320.
+  [13] AUTO_SHAPE (1) 'Text 11' pos=(6248400,2910594) size=(5284724,223485)
+     | [10] Breiman (2001). Random forests. Machine Learning, 45(1), 5–32.
+  [14] AUTO_SHAPE (1) 'Text 12' pos=(6248400,3197585) size=(5284724,421569)
+     | [11] Friedman (2001). Greedy function approximation: a gradient boosting machine. Ann. Statist., 29(5), 1189–1232.
+  [15] AUTO_SHAPE (1) 'Text 13' pos=(6248400,3682653) size=(5284724,421569)
+     | [12] Chen & Guestrin (2016). XGBoost: a scalable tree boosting system. Proc. KDD, 785–794.
+  [16] AUTO_SHAPE (1) 'Text 14' pos=(6248400,4167721) size=(5284724,421569)
+     | [13] Holm (1979). A simple sequentially rejective multiple test procedure. Scand. J. Statist., 6(2), 65–70.
+  [17] AUTO_SHAPE (1) 'Text 15' pos=(6248400,4652789) size=(5284724,421569)
+     | [14] Pedregosa et al. (2011). Scikit-learn: machine learning in Python. JMLR, 12, 2825–2830.
+  [18] AUTO_SHAPE (1) 'Text 16' pos=(812800,6268777) size=(6467157,208227)
+     | Code: github.com/pratigya2/Benchmarking-Linear-Kernel-and-Tree-Based
+  [19] AUTO_SHAPE (1) 'Text 17' pos=(9646603,6268777) size=(1732598,208227)
+     | Team Aliens · 17 / 17
+  NOTES: GIORGIO (about 10 seconds): These are the main references of our work, and our code is available in the repository shown at the bottom. Thank you for your attention.

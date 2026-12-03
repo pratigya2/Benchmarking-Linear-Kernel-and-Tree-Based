@@ -1,0 +1,109 @@
+model,feature,importance,type
+DecisionTree,Type_L,0.0,mean impurity decrease
+DecisionTree,Type_M,0.0,mean impurity decrease
+DecisionTree,Air temperature [K],0.030429758184061618,mean impurity decrease
+DecisionTree,Process temperature [K],0.0,mean impurity decrease
+DecisionTree,Rotational speed [rpm],0.0,mean impurity decrease
+DecisionTree,Torque [Nm],0.07412365084946088,mean impurity decrease
+DecisionTree,Tool wear [min],0.2160867684331024,mean impurity decrease
+DecisionTree,Type_L Air temperature [K],0.0,mean impurity decrease
+DecisionTree,Type_L Process temperature [K],0.0,mean impurity decrease
+DecisionTree,Type_L Rotational speed [rpm],0.0,mean impurity decrease
+DecisionTree,Type_L Torque [Nm],0.0,mean impurity decrease
+DecisionTree,Type_L Tool wear [min],0.0,mean impurity decrease
+DecisionTree,Type_M Air temperature [K],0.0,mean impurity decrease
+DecisionTree,Type_M Process temperature [K],0.0,mean impurity decrease
+DecisionTree,Type_M Rotational speed [rpm],0.0,mean impurity decrease
+DecisionTree,Type_M Torque [Nm],0.0,mean impurity decrease
+DecisionTree,Type_M Tool wear [min],0.0,mean impurity decrease
+DecisionTree,Air temperature [K] Process temperature [K],0.0,mean impurity decrease
+DecisionTree,Air temperature [K] Rotational speed [rpm],0.049378714219609085,mean impurity decrease
+DecisionTree,Air temperature [K] Torque [Nm],0.0,mean impurity decrease
+DecisionTree,Air temperature [K] Tool wear [min],0.0,mean impurity decrease
+DecisionTree,Process temperature [K] Rotational speed [rpm],0.0,mean impurity decrease
+DecisionTree,Process temperature [K] Torque [Nm],0.0,mean impurity decrease
+DecisionTree,Process temperature [K] Tool wear [min],0.0,mean impurity decrease
+DecisionTree,Rotational speed [rpm] Torque [Nm],0.5953595624139921,mean impurity decrease
+DecisionTree,Rotational speed [rpm] Tool wear [min],0.034621545899774,mean impurity decrease
+DecisionTree,Torque [Nm] Tool wear [min],0.0,mean impurity decrease
+RandomForest,Type_L,0.0006053474152695722,mean impurity decrease
+RandomForest,Type_M,0.0005935502319666662,mean impurity decrease
+RandomForest,Air temperature [K],0.025585488148284038,mean impurity decrease
+RandomForest,Process temperature [K],0.011531107482423196,mean impurity decrease
+RandomForest,Rotational speed [rpm],0.10700282452919956,mean impurity decrease
+RandomForest,Torque [Nm],0.10987879306195898,mean impurity decrease
+RandomForest,Tool wear [min],0.07684447463456215,mean impurity decrease
+RandomForest,Type_L Air temperature [K],0.012323317807204486,mean impurity decrease
+RandomForest,Type_L Process temperature [K],0.008346039988748239,mean impurity decrease
+RandomForest,Type_L Rotational speed [rpm],0.05794450069007017,mean impurity decrease
+RandomForest,Type_L Torque [Nm],0.03687536063119512,mean impurity decrease
+RandomForest,Type_L Tool wear [min],0.022084413588991735,mean impurity decrease
+RandomForest,Type_M Air temperature [K],0.005784864755141397,mean impurity decrease
+RandomForest,Type_M Process temperature [K],0.0028376787061536336,mean impurity decrease
+RandomForest,Type_M Rotational speed [rpm],0.0057713742265896074,mean impurity decrease
+RandomForest,Type_M Torque [Nm],0.011380540042709952,mean impurity decrease
+RandomForest,Type_M Tool wear [min],0.010078728591575641,mean impurity decrease
+RandomForest,Air temperature [K] Process temperature [K],0.009182259831390751,mean impurity decrease
+RandomForest,Air temperature [K] Rotational speed [rpm],0.04083390880836113,mean impurity decrease
+RandomForest,Air temperature [K] Torque [Nm],0.0459270655204743,mean impurity decrease
+RandomForest,Air temperature [K] Tool wear [min],0.02756106690544881,mean impurity decrease
+RandomForest,Process temperature [K] Rotational speed [rpm],0.017139673795016973,mean impurity decrease
+RandomForest,Process temperature [K] Torque [Nm],0.012319927328841122,mean impurity decrease
+RandomForest,Process temperature [K] Tool wear [min],0.01653509168558244,mean impurity decrease
+RandomForest,Rotational speed [rpm] Torque [Nm],0.16831087653665705,mean impurity decrease
+RandomForest,Rotational speed [rpm] Tool wear [min],0.07075938608090472,mean impurity decrease
+RandomForest,Torque [Nm] Tool wear [min],0.0859623389752786,mean impurity decrease
+GradientBoosting,Type_L,0.00020707711689984067,mean impurity decrease
+GradientBoosting,Type_M,6.771618654728297e-05,mean impurity decrease
+GradientBoosting,Air temperature [K],0.022494028031950126,mean impurity decrease
+GradientBoosting,Process temperature [K],0.007949738010082549,mean impurity decrease
+GradientBoosting,Rotational speed [rpm],0.12716920841073864,mean impurity decrease
+GradientBoosting,Torque [Nm],0.096954077788378,mean impurity decrease
+GradientBoosting,Tool wear [min],0.19536709999128696,mean impurity decrease
+GradientBoosting,Type_L Air temperature [K],0.008539328931960752,mean impurity decrease
+GradientBoosting,Type_L Process temperature [K],0.004199261400397137,mean impurity decrease
+GradientBoosting,Type_L Rotational speed [rpm],0.014656601091990731,mean impurity decrease
+GradientBoosting,Type_L Torque [Nm],0.009295545977149482,mean impurity decrease
+GradientBoosting,Type_L Tool wear [min],0.004988590754070943,mean impurity decrease
+GradientBoosting,Type_M Air temperature [K],0.0017717790731588401,mean impurity decrease
+GradientBoosting,Type_M Process temperature [K],0.0020009928742812095,mean impurity decrease
+GradientBoosting,Type_M Rotational speed [rpm],0.017238043135241733,mean impurity decrease
+GradientBoosting,Type_M Torque [Nm],0.004289305569976272,mean impurity decrease
+GradientBoosting,Type_M Tool wear [min],0.006097880368110725,mean impurity decrease
+GradientBoosting,Air temperature [K] Process temperature [K],0.01141565575181881,mean impurity decrease
+GradientBoosting,Air temperature [K] Rotational speed [rpm],0.04487720836916094,mean impurity decrease
+GradientBoosting,Air temperature [K] Torque [Nm],0.030623916621509706,mean impurity decrease
+GradientBoosting,Air temperature [K] Tool wear [min],0.012653398354436395,mean impurity decrease
+GradientBoosting,Process temperature [K] Rotational speed [rpm],0.0037783630719435556,mean impurity decrease
+GradientBoosting,Process temperature [K] Torque [Nm],0.0052103002365475465,mean impurity decrease
+GradientBoosting,Process temperature [K] Tool wear [min],0.004890169397448014,mean impurity decrease
+GradientBoosting,Rotational speed [rpm] Torque [Nm],0.27771796012628114,mean impurity decrease
+GradientBoosting,Rotational speed [rpm] Tool wear [min],0.029619625662040388,mean impurity decrease
+GradientBoosting,Torque [Nm] Tool wear [min],0.05592712769659234,mean impurity decrease
+XGBoost,Type_L,0.008107595145702362,total gain
+XGBoost,Type_M,0.0,total gain
+XGBoost,Air temperature [K],0.03768328204751015,total gain
+XGBoost,Process temperature [K],0.020647531375288963,total gain
+XGBoost,Rotational speed [rpm],0.12479878962039948,total gain
+XGBoost,Torque [Nm],0.06337890028953552,total gain
+XGBoost,Tool wear [min],0.07587280869483948,total gain
+XGBoost,Type_L Air temperature [K],0.01590852066874504,total gain
+XGBoost,Type_L Process temperature [K],0.020723769441246986,total gain
+XGBoost,Type_L Rotational speed [rpm],0.05810054391622543,total gain
+XGBoost,Type_L Torque [Nm],0.022798966616392136,total gain
+XGBoost,Type_L Tool wear [min],0.028056910261511803,total gain
+XGBoost,Type_M Air temperature [K],0.009415057487785816,total gain
+XGBoost,Type_M Process temperature [K],0.024761151522397995,total gain
+XGBoost,Type_M Rotational speed [rpm],0.01961146853864193,total gain
+XGBoost,Type_M Torque [Nm],0.030985768884420395,total gain
+XGBoost,Type_M Tool wear [min],0.02261144481599331,total gain
+XGBoost,Air temperature [K] Process temperature [K],0.021776696667075157,total gain
+XGBoost,Air temperature [K] Rotational speed [rpm],0.03660314157605171,total gain
+XGBoost,Air temperature [K] Torque [Nm],0.04041104391217232,total gain
+XGBoost,Air temperature [K] Tool wear [min],0.034369129687547684,total gain
+XGBoost,Process temperature [K] Rotational speed [rpm],0.021657103672623634,total gain
+XGBoost,Process temperature [K] Torque [Nm],0.0120906513184309,total gain
+XGBoost,Process temperature [K] Tool wear [min],0.013033973053097725,total gain
+XGBoost,Rotational speed [rpm] Torque [Nm],0.15729647874832153,total gain
+XGBoost,Rotational speed [rpm] Tool wear [min],0.039272721856832504,total gain
+XGBoost,Torque [Nm] Tool wear [min],0.04002659022808075,total gain

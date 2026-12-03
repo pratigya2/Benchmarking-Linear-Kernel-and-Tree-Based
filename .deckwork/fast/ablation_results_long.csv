@@ -1,0 +1,45 @@
+config,model,cv_mean,cv_std,metric,best_params,convergence_warnings
+baseline,LogReg_L2,0.4284563939755855,0.08061119392409238,average_precision,"{""clf__C"": 0.01}",0
+baseline,LogReg_L1,0.4598710013558131,0.07452422467450451,average_precision,"{""clf__C"": 0.01}",0
+baseline,LogReg_ElasticNet,0.4041659066570615,0.13646982626794926,average_precision,"{""clf__C"": 0.01, ""clf__l1_ratio"": 0.2}",3
+baseline,LinearSVM,0.4815270050171631,0.12546845617126998,average_precision,"{""clf__C"": 0.01}",0
+baseline,RBF_SVM,0.513835984821665,0.08263413077991001,average_precision,"{""clf__C"": 0.1, ""clf__gamma"": ""scale""}",0
+baseline,KNN,0.25437408420157587,0.010841241340709363,average_precision,"{""clf__n_neighbors"": 3, ""clf__weights"": ""uniform""}",0
+baseline,GaussianNB,0.32388744012615756,0.0555943758560307,average_precision,"{""clf__var_smoothing"": 1e-15}",0
+baseline,DecisionTree,0.2484077044273576,0.03241682024021811,average_precision,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 1}",0
+baseline,RandomForest,0.5091476491402854,0.131920639633446,average_precision,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 1, ""clf__n_estimators"": 100}",0
+baseline,GradientBoosting,0.5681629069333735,0.1249722249644106,average_precision,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 100, ""clf__subsample"": 0.8}",0
+baseline,XGBoost,0.5440191170068452,0.157027522771449,average_precision,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 100, ""clf__subsample"": 0.8}",0
+interactions,LogReg_L2,0.5603796211610556,0.04989490181649236,average_precision,"{""clf__C"": 0.01}",0
+interactions,LogReg_L1,0.49657077091899054,0.05643519713697188,average_precision,"{""clf__C"": 0.01}",0
+interactions,LogReg_ElasticNet,0.5046733446929513,0.11076499231399296,average_precision,"{""clf__C"": 0.01, ""clf__l1_ratio"": 0.2}",1
+interactions,LinearSVM,0.514862352213943,0.05503425196471284,average_precision,"{""clf__C"": 0.01}",0
+interactions,RBF_SVM,0.42347569462765516,0.08113253750841669,average_precision,"{""clf__C"": 0.1, ""clf__gamma"": ""scale""}",0
+interactions,KNN,0.25043845415800053,0.024051106049841623,average_precision,"{""clf__n_neighbors"": 3, ""clf__weights"": ""uniform""}",0
+interactions,GaussianNB,0.20173894145782514,0.04259057430576569,average_precision,"{""clf__var_smoothing"": 1e-15}",0
+interactions,DecisionTree,0.1920011942709741,0.037050138352536996,average_precision,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 1}",0
+interactions,RandomForest,0.42087040828871847,0.09281189762143964,average_precision,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 1, ""clf__n_estimators"": 100}",0
+interactions,GradientBoosting,0.5115020678046718,0.09979345198731558,average_precision,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 100, ""clf__subsample"": 0.8}",0
+interactions,XGBoost,0.5171807816551759,0.12499143544219325,average_precision,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 100, ""clf__subsample"": 0.8}",0
+PCA_only,LogReg_L2,0.33943841114700063,0.029844020746487506,average_precision,"{""clf__C"": 0.01}",0
+PCA_only,LogReg_L1,0.3291596970278242,0.06313350267276388,average_precision,"{""clf__C"": 0.01}",0
+PCA_only,LogReg_ElasticNet,0.3601689643878378,0.02861455671050949,average_precision,"{""clf__C"": 0.01, ""clf__l1_ratio"": 0.2}",2
+PCA_only,LinearSVM,0.344534064674602,0.07201504882683524,average_precision,"{""clf__C"": 0.01}",0
+PCA_only,RBF_SVM,0.5140815683850938,0.11202053729815342,average_precision,"{""clf__C"": 0.1, ""clf__gamma"": ""scale""}",0
+PCA_only,KNN,0.2811416407630473,0.04164280627530036,average_precision,"{""clf__n_neighbors"": 3, ""clf__weights"": ""uniform""}",0
+PCA_only,GaussianNB,0.4099051273363827,0.08346034842877102,average_precision,"{""clf__var_smoothing"": 1e-15}",0
+PCA_only,DecisionTree,0.2607935643387989,0.04346883314056251,average_precision,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 1}",0
+PCA_only,RandomForest,0.5008209236587414,0.022437550564051386,average_precision,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 1, ""clf__n_estimators"": 100}",0
+PCA_only,GradientBoosting,0.5306760440378134,0.02191734453455254,average_precision,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 100, ""clf__subsample"": 0.8}",0
+PCA_only,XGBoost,0.569261325246384,0.07888424524359886,average_precision,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 100, ""clf__subsample"": 0.8}",0
+interactions+PCA,LogReg_L2,0.5230315240496274,0.095603732642919,average_precision,"{""clf__C"": 0.01}",0
+interactions+PCA,LogReg_L1,0.49574609684296617,0.08624689042709288,average_precision,"{""clf__C"": 0.01}",0
+interactions+PCA,LogReg_ElasticNet,0.49783951511301955,0.09173295626314286,average_precision,"{""clf__C"": 0.01, ""clf__l1_ratio"": 0.2}",2
+interactions+PCA,LinearSVM,0.4786815039862833,0.09966865785498868,average_precision,"{""clf__C"": 0.01}",0
+interactions+PCA,RBF_SVM,0.41667840932066696,0.09945584263917658,average_precision,"{""clf__C"": 0.1, ""clf__gamma"": ""scale""}",0
+interactions+PCA,KNN,0.26802313929728233,0.05128128295022149,average_precision,"{""clf__n_neighbors"": 3, ""clf__weights"": ""uniform""}",0
+interactions+PCA,GaussianNB,0.2759677015391557,0.08072185355878697,average_precision,"{""clf__var_smoothing"": 1e-15}",0
+interactions+PCA,DecisionTree,0.18544281931296802,0.04387139285607722,average_precision,"{""clf__max_depth"": 3, ""clf__min_samples_leaf"": 1}",0
+interactions+PCA,RandomForest,0.46730549786234143,0.0778532745649054,average_precision,"{""clf__max_depth"": 5, ""clf__min_samples_leaf"": 1, ""clf__n_estimators"": 100}",0
+interactions+PCA,GradientBoosting,0.4648028511885591,0.09799438007343055,average_precision,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 100, ""clf__subsample"": 0.8}",0
+interactions+PCA,XGBoost,0.4786381835828702,0.11093859396173861,average_precision,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__n_estimators"": 100, ""clf__subsample"": 0.8}",0

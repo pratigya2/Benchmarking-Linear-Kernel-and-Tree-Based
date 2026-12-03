@@ -1,0 +1,10 @@
+group,item,n_rows,machine_failure_1,machine_failure_0
+mode,TWF,11,11,0
+mode,HDF,23,23,0
+mode,PWF,18,18,0
+mode,OSF,21,21,0
+mode,RNF,3,1,2
+consistency,any_mode_flag,69,67,2
+consistency,failure_without_mode_flag,1,1,0
+consistency,mode_flag_without_failure,2,0,2
+consistency,multiple_mode_flags,7,7,0

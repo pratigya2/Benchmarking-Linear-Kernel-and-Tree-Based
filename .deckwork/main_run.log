@@ -1,0 +1,1191 @@
+
+======================================================================
+1. DATA LOADING & CLEANING
+======================================================================
+Raw shape: (10000, 14)  ->  Cleaned shape: (10000, 7)
+Missing values: 0
+
+======================================================================
+2. EXPLORATORY DATA ANALYSIS
+======================================================================
+Failure rate: 0.0339 (339/10000)
+
+Descriptive statistics:
+       Air temperature [K]  Process temperature [K]  Rotational speed [rpm]  Torque [Nm]  Tool wear [min]
+count              10000.0                 10000.00                10000.00     10000.00         10000.00
+mean                 300.0                   310.01                 1538.78        39.99           107.95
+std                    2.0                     1.48                  179.28         9.97            63.65
+min                  295.3                   305.70                 1168.00         3.80             0.00
+25%                  298.3                   308.80                 1423.00        33.20            53.00
+50%                  300.1                   310.10                 1503.00        40.10           108.00
+75%                  301.5                   311.10                 1612.00        46.80           162.00
+max                  304.5                   313.80                 2886.00        76.60           253.00
+EDA figures saved.
+
+======================================================================
+3. TRAIN / TEST SPLIT
+======================================================================
+Train: 8000 (271 failures)
+Test:  2000 (68 failures)
+
+======================================================================
+4. PREPROCESSING
+======================================================================
+Features after interactions: 27
+PCA components for 95% variance: 13
+
+======================================================================
+5. MODEL DEFINITIONS
+======================================================================
+Models to benchmark: 11
+  LogReg_L2: 5 configs x 5 folds
+  LogReg_L1: 5 configs x 5 folds
+  LogReg_ElasticNet: 15 configs x 5 folds
+  LinearSVM: 4 configs x 5 folds
+  RBF_SVM: 12 configs x 5 folds
+  KNN: 16 configs x 5 folds
+  GaussianNB: 6 configs x 5 folds
+  DecisionTree: 25 configs x 5 folds
+  RandomForest: 18 configs x 5 folds
+  GradientBoosting: 36 configs x 5 folds
+  XGBoost: 48 configs x 5 folds
+
+======================================================================
+6. HYPERPARAMETER TUNING
+======================================================================
+
+--- LogReg_L2 ---
+  Best params: {'clf__C': 10}
+  Best CV average_precision: 0.5085
+  Time: 8.4s
+  ConvergenceWarnings: 0 in 25 CV fits, 0 in refit
+
+--- LogReg_L1 ---
+  Best params: {'clf__C': 1}
+  Best CV average_precision: 0.5086
+  Time: 3.4s
+  ConvergenceWarnings: 0 in 25 CV fits, 0 in refit
+
+--- LogReg_ElasticNet ---
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  Best params: {'clf__C': 10, 'clf__l1_ratio': 0.5}
+  Best CV average_precision: 0.5049
+  Time: 190.1s
+  ConvergenceWarnings: 55 in 75 CV fits, 1 in refit
+
+--- LinearSVM ---
+  Best params: {'clf__C': 1}
+  Best CV average_precision: 0.5096
+  Time: 0.6s
+  ConvergenceWarnings: 0 in 20 CV fits, 0 in refit
+
+--- RBF_SVM ---
+  Best params: {'clf__C': 10, 'clf__gamma': 0.01}
+  Best CV average_precision: 0.6612
+  Time: 28.4s
+  ConvergenceWarnings: 0 in 60 CV fits, 0 in refit
+
+--- KNN ---
+  Best params: {'clf__n_neighbors': 31, 'clf__weights': 'distance'}
+  Best CV average_precision: 0.5775
+  Time: 7.9s
+  ConvergenceWarnings: 0 in 80 CV fits, 0 in refit
+
+--- GaussianNB ---
+  Best params: {'clf__var_smoothing': 1e-15}
+  Best CV average_precision: 0.1898
+  Time: 0.5s
+  ConvergenceWarnings: 0 in 30 CV fits, 0 in refit
+
+--- DecisionTree ---
+  Best params: {'clf__max_depth': None, 'clf__min_samples_leaf': 10}
+  Best CV average_precision: 0.5781
+  Time: 4.1s
+  ConvergenceWarnings: 0 in 125 CV fits, 0 in refit
+
+--- RandomForest ---
+  Best params: {'clf__max_depth': None, 'clf__min_samples_leaf': 1, 'clf__n_estimators': 300}
+  Best CV average_precision: 0.7436
+  Time: 63.0s
+  ConvergenceWarnings: 0 in 90 CV fits, 0 in refit
+
+--- GradientBoosting ---
+  Best params: {'clf__learning_rate': 0.1, 'clf__max_depth': 5, 'clf__n_estimators': 500, 'clf__subsample': 1.0}
+  Best CV average_precision: 0.7698
+  Time: 567.6s
+  ConvergenceWarnings: 0 in 180 CV fits, 0 in refit
+
+--- XGBoost ---
+  Best params: {'clf__learning_rate': 0.1, 'clf__max_depth': 9, 'clf__n_estimators': 300, 'clf__subsample': 1.0}
+  Best CV average_precision: 0.8036
+  Time: 67.2s
+  ConvergenceWarnings: 0 in 240 CV fits, 0 in refit
+
+======================================================================
+7. THRESHOLD SELECTION
+======================================================================
+  LogReg_L2: threshold=0.8552, OOF-F1=0.5362
+  LogReg_L1: threshold=0.8514, OOF-F1=0.5309
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  LogReg_ElasticNet: threshold=0.8656, OOF-F1=0.5423
+  LinearSVM: threshold=0.7128, OOF-F1=0.5406
+  RBF_SVM: threshold=1.1559, OOF-F1=0.6301
+  KNN: threshold=0.1926, OOF-F1=0.5720
+  GaussianNB: threshold=0.3484, OOF-F1=0.2811
+  DecisionTree: threshold=0.9785, OOF-F1=0.6160
+  RandomForest: threshold=0.4367, OOF-F1=0.6691
+  GradientBoosting: threshold=0.2814, OOF-F1=0.7350
+  XGBoost: threshold=0.7133, OOF-F1=0.7646
+
+Best value on the grid edge (>= 3-value numeric grids):
+           model        edge_params
+      GaussianNB clf__var_smoothing
+    DecisionTree     clf__max_depth
+    RandomForest     clf__max_depth
+GradientBoosting  clf__n_estimators
+         XGBoost     clf__max_depth
+
+ConvergenceWarnings per model (CV fits / refit / threshold-selection fits):
+            model  convergence_warnings  refit_convergence_warnings  threshold_convergence_warnings
+        LogReg_L2                     0                           0                               0
+        LogReg_L1                     0                           0                               0
+LogReg_ElasticNet                    55                           1                               4
+        LinearSVM                     0                           0                               0
+          RBF_SVM                     0                           0                               0
+              KNN                     0                           0                               0
+       GaussianNB                     0                           0                               0
+     DecisionTree                     0                           0                               0
+     RandomForest                     0                           0                               0
+ GradientBoosting                     0                           0                               0
+          XGBoost                     0                           0                               0
+
+======================================================================
+8. TEST-SET EVALUATION
+======================================================================
+
+                     PR-AUC   ROC-AUC  Macro-F1  Threshold    TP     FP    FN      TN
+XGBoost            0.801867  0.974691  0.881636   0.713283  47.0    7.0  21.0  1925.0
+GradientBoosting   0.791806  0.952526  0.879915   0.281412  53.0   17.0  15.0  1915.0
+RandomForest       0.762642  0.962680  0.846147   0.436667  51.0   26.0  17.0  1906.0
+RBF_SVM            0.679173  0.965123  0.785344   1.155851  41.0   31.0  27.0  1901.0
+DecisionTree       0.654227  0.908800  0.825294   0.978536  40.0   13.0  28.0  1919.0
+LinearSVM          0.553948  0.957435  0.778806   0.712825  41.0   34.0  27.0  1898.0
+LogReg_ElasticNet  0.546641  0.959072  0.794131   0.865577  49.0   45.0  19.0  1887.0
+LogReg_L1          0.546422  0.959422  0.786313   0.851384  49.0   49.0  19.0  1883.0
+LogReg_L2          0.545297  0.959163  0.788234   0.855212  49.0   48.0  19.0  1884.0
+KNN                0.483303  0.905401  0.751967   0.192603  33.0   26.0  35.0  1906.0
+GaussianNB         0.181334  0.886136  0.615795   0.348386  33.0  137.0  35.0  1795.0
+Fitted state saved to E:\Research\outputs\_state.joblib
+
+======================================================================
+9. ABLATION STUDY
+======================================================================
+  baseline             | LogReg_L2         | average_precision=0.4462 +/- 0.0259 | ConvergenceWarnings=0
+  baseline             | LogReg_L1         | average_precision=0.4466 +/- 0.0263 | ConvergenceWarnings=0
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  baseline             | LogReg_ElasticNet | average_precision=0.4376 +/- 0.0466 | ConvergenceWarnings=75
+  baseline             | LinearSVM         | average_precision=0.4472 +/- 0.0243 | ConvergenceWarnings=0
+  baseline             | RBF_SVM           | average_precision=0.6659 +/- 0.0327 | ConvergenceWarnings=0
+  baseline             | KNN               | average_precision=0.6102 +/- 0.0454 | ConvergenceWarnings=0
+  baseline             | GaussianNB        | average_precision=0.3021 +/- 0.0508 | ConvergenceWarnings=0
+  baseline             | DecisionTree      | average_precision=0.6431 +/- 0.0387 | ConvergenceWarnings=0
+  baseline             | RandomForest      | average_precision=0.7460 +/- 0.0390 | ConvergenceWarnings=0
+  baseline             | GradientBoosting  | average_precision=0.8032 +/- 0.0361 | ConvergenceWarnings=0
+  baseline             | XGBoost           | average_precision=0.7913 +/- 0.0367 | ConvergenceWarnings=0
+  interactions         | LogReg_L2         | average_precision=0.5085 +/- 0.0595 | ConvergenceWarnings=0
+  interactions         | LogReg_L1         | average_precision=0.5086 +/- 0.0618 | ConvergenceWarnings=0
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  interactions         | LogReg_ElasticNet | average_precision=0.5049 +/- 0.0547 | ConvergenceWarnings=55
+  interactions         | LinearSVM         | average_precision=0.5096 +/- 0.0655 | ConvergenceWarnings=0
+  interactions         | RBF_SVM           | average_precision=0.6612 +/- 0.0334 | ConvergenceWarnings=0
+  interactions         | KNN               | average_precision=0.5775 +/- 0.0515 | ConvergenceWarnings=0
+  interactions         | GaussianNB        | average_precision=0.1898 +/- 0.0219 | ConvergenceWarnings=0
+  interactions         | DecisionTree      | average_precision=0.5781 +/- 0.0838 | ConvergenceWarnings=0
+  interactions         | RandomForest      | average_precision=0.7436 +/- 0.0386 | ConvergenceWarnings=0
+  interactions         | GradientBoosting  | average_precision=0.7698 +/- 0.0433 | ConvergenceWarnings=0
+  interactions         | XGBoost           | average_precision=0.8036 +/- 0.0346 | ConvergenceWarnings=0
+  PCA_only             | LogReg_L2         | average_precision=0.4328 +/- 0.0449 | ConvergenceWarnings=0
+  PCA_only             | LogReg_L1         | average_precision=0.4332 +/- 0.0446 | ConvergenceWarnings=0
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  PCA_only             | LogReg_ElasticNet | average_precision=0.4246 +/- 0.0402 | ConvergenceWarnings=71
+  PCA_only             | LinearSVM         | average_precision=0.4358 +/- 0.0446 | ConvergenceWarnings=0
+  PCA_only             | RBF_SVM           | average_precision=0.5134 +/- 0.0429 | ConvergenceWarnings=0
+  PCA_only             | KNN               | average_precision=0.5254 +/- 0.0385 | ConvergenceWarnings=0
+  PCA_only             | GaussianNB        | average_precision=0.3631 +/- 0.0407 | ConvergenceWarnings=0
+  PCA_only             | DecisionTree      | average_precision=0.4084 +/- 0.0208 | ConvergenceWarnings=0
+  PCA_only             | RandomForest      | average_precision=0.5542 +/- 0.0496 | ConvergenceWarnings=0
+  PCA_only             | GradientBoosting  | average_precision=0.5389 +/- 0.0432 | ConvergenceWarnings=0
+  PCA_only             | XGBoost           | average_precision=0.5787 +/- 0.0254 | ConvergenceWarnings=0
+  interactions+PCA     | LogReg_L2         | average_precision=0.4363 +/- 0.0576 | ConvergenceWarnings=0
+  interactions+PCA     | LogReg_L1         | average_precision=0.4394 +/- 0.0644 | ConvergenceWarnings=0
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+E:\Research\.deckwork\venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  interactions+PCA     | LogReg_ElasticNet | average_precision=0.4435 +/- 0.0651 | ConvergenceWarnings=69
+  interactions+PCA     | LinearSVM         | average_precision=0.4343 +/- 0.0555 | ConvergenceWarnings=0
+  interactions+PCA     | RBF_SVM           | average_precision=0.4979 +/- 0.0452 | ConvergenceWarnings=0
+  interactions+PCA     | KNN               | average_precision=0.4998 +/- 0.0386 | ConvergenceWarnings=0
+  interactions+PCA     | GaussianNB        | average_precision=0.2399 +/- 0.0305 | ConvergenceWarnings=0
+  interactions+PCA     | DecisionTree      | average_precision=0.4045 +/- 0.0525 | ConvergenceWarnings=0
+  interactions+PCA     | RandomForest      | average_precision=0.5739 +/- 0.0365 | ConvergenceWarnings=0
+  interactions+PCA     | GradientBoosting  | average_precision=0.5634 +/- 0.0385 | ConvergenceWarnings=0
+  interactions+PCA     | XGBoost           | average_precision=0.6169 +/- 0.0535 | ConvergenceWarnings=0
+
+Mean CV PR-AUC:
+model             LogReg_L2  LogReg_L1  LogReg_ElasticNet  LinearSVM  RBF_SVM     KNN  GaussianNB  DecisionTree  RandomForest  GradientBoosting  XGBoost
+config                                                                                                                                                  
+baseline             0.4462     0.4466             0.4376     0.4472   0.6659  0.6102      0.3021        0.6431        0.7460            0.8032   0.7913
+interactions         0.5085     0.5086             0.5049     0.5096   0.6612  0.5775      0.1898        0.5781        0.7436            0.7698   0.8036
+PCA_only             0.4328     0.4332             0.4246     0.4358   0.5134  0.5254      0.3631        0.4084        0.5542            0.5389   0.5787
+interactions+PCA     0.4363     0.4394             0.4435     0.4343   0.4979  0.4998      0.2399        0.4045        0.5739            0.5634   0.6169
+
+Std over folds:
+model             LogReg_L2  LogReg_L1  LogReg_ElasticNet  LinearSVM  RBF_SVM     KNN  GaussianNB  DecisionTree  RandomForest  GradientBoosting  XGBoost
+config                                                                                                                                                  
+baseline             0.0259     0.0263             0.0466     0.0243   0.0327  0.0454      0.0508        0.0387        0.0390            0.0361   0.0367
+interactions         0.0595     0.0618             0.0547     0.0655   0.0334  0.0515      0.0219        0.0838        0.0386            0.0433   0.0346
+PCA_only             0.0449     0.0446             0.0402     0.0446   0.0429  0.0385      0.0407        0.0208        0.0496            0.0432   0.0254
+interactions+PCA     0.0576     0.0644             0.0651     0.0555   0.0452  0.0386      0.0305        0.0525        0.0365            0.0385   0.0535
+
+======================================================================
+10. SMOTE vs CLASS_WEIGHT
+======================================================================
+  LogReg_L2         | class_weight=0.5085 | SMOTE=0.5151 | diff=+0.0066 | ConvergenceWarnings=0
+  RandomForest      | class_weight=0.7436 | SMOTE=0.7270 | diff=-0.0166 | ConvergenceWarnings=0
+  GradientBoosting  | class_weight=0.7698 | SMOTE=0.7538 | diff=-0.0160 | ConvergenceWarnings=0
+  XGBoost           | class_weight=0.8036 | SMOTE=0.7864 | diff=-0.0172 | ConvergenceWarnings=0
+
+======================================================================
+11. EVALUATION PLOTS
+======================================================================
+Evaluation plots saved.
+
+======================================================================
+12. CALIBRATION ANALYSIS
+======================================================================
+Calibration plot excludes LinearSVM, RBF_SVM: decision_function scores are not probabilities.
+Calibration plot saved.
+
+======================================================================
+13. FEATURE IMPORTANCE
+======================================================================
+LogReg L2 coefficients (top 15):
+                                       feature      coef  abs_coef
+                           Air temperature [K]  2.924059  2.924059
+    Air temperature [K] Rotational speed [rpm] -2.775821  2.775821
+                       Process temperature [K] -2.464427  2.464427
+                               Tool wear [min]  2.328845  2.328845
+           Air temperature [K] Tool wear [min] -2.127050  2.127050
+               Air temperature [K] Torque [Nm] -2.027951  2.027951
+Process temperature [K] Rotational speed [rpm]  1.936572  1.936572
+                                   Torque [Nm]  1.761688  1.761688
+       Process temperature [K] Tool wear [min]  1.529961  1.529961
+           Process temperature [K] Torque [Nm]  1.402222  1.402222
+                 Type_M Rotational speed [rpm]  1.292869  1.292869
+                   Torque [Nm] Tool wear [min] -1.267568  1.267568
+                    Type_M Air temperature [K]  1.196639  1.196639
+        Rotational speed [rpm] Tool wear [min] -0.890110  0.890110
+                            Type_L Torque [Nm]  0.816499  0.816499
+
+RandomForest - top 10 (Gini):
+                                   feature  importance
+                               Torque [Nm]    0.141566
+                    Rotational speed [rpm]    0.120335
+        Rotational speed [rpm] Torque [Nm]    0.101203
+                           Tool wear [min]    0.096577
+               Torque [Nm] Tool wear [min]    0.059472
+                        Type_L Torque [Nm]    0.055555
+Air temperature [K] Rotational speed [rpm]    0.053946
+             Type_L Rotational speed [rpm]    0.051878
+                    Type_L Tool wear [min]    0.043748
+           Air temperature [K] Torque [Nm]    0.042261
+
+GradientBoosting - top 10 (Gini):
+                                    feature  importance
+                                Torque [Nm]    0.277177
+                     Rotational speed [rpm]    0.272488
+                            Tool wear [min]    0.153802
+                Torque [Nm] Tool wear [min]    0.065856
+         Rotational speed [rpm] Torque [Nm]    0.050131
+ Air temperature [K] Rotational speed [rpm]    0.029011
+            Air temperature [K] Torque [Nm]    0.023071
+                     Type_L Tool wear [min]    0.020384
+Air temperature [K] Process temperature [K]    0.013420
+                        Air temperature [K]    0.012968
+
+XGBoost - top 10 (Gini):
+                        feature  importance
+         Rotational speed [rpm]    0.215715
+                    Torque [Nm]    0.174852
+                Tool wear [min]    0.122758
+Air temperature [K] Torque [Nm]    0.054084
+    Torque [Nm] Tool wear [min]    0.049367
+     Type_L Air temperature [K]    0.043075
+ Type_M Process temperature [K]    0.040130
+         Type_M Tool wear [min]    0.031824
+         Type_L Tool wear [min]    0.027922
+  Type_M Rotational speed [rpm]    0.022699
+
+Permutation importance (XGBoost):
+                                       feature  importance_mean  importance_std
+                        Rotational speed [rpm]         0.234819        0.017856
+                                   Torque [Nm]         0.214979        0.019274
+                           Air temperature [K]         0.198204        0.028593
+                   Torque [Nm] Tool wear [min]         0.144172        0.019240
+    Air temperature [K] Rotational speed [rpm]         0.070707        0.011700
+                               Tool wear [min]         0.065063        0.008209
+               Air temperature [K] Torque [Nm]         0.037073        0.010769
+                        Type_L Tool wear [min]         0.020508        0.009791
+Process temperature [K] Rotational speed [rpm]         0.016235        0.011274
+            Rotational speed [rpm] Torque [Nm]         0.012141        0.008401
+                Type_M Process temperature [K]         0.008831        0.008696
+                 Type_M Rotational speed [rpm]         0.005807        0.003781
+                            Type_L Torque [Nm]         0.005443        0.002511
+                       Process temperature [K]         0.004988        0.007569
+                                        Type_L         0.004716        0.003080
+SHAP plots saved.
+
+======================================================================
+14. STATISTICAL SIGNIFICANCE
+======================================================================
+Test PR-AUC with bootstrap 95% CI (2000 paired resamples, seed 42).
+Paired test of XGBoost vs each other model: one-sided (H1: XGBoost > other), Holm-corrected over 10 comparisons.
+  XGBoost              PR-AUC=0.8019 [0.7077, 0.8854]
+  GradientBoosting     PR-AUC=0.7918 [0.6918, 0.8743]  delta=+0.0101  p(one-sided)=0.3128  p(Holm)=0.3128
+  RandomForest         PR-AUC=0.7626 [0.6653, 0.8495]  delta=+0.0392  p(one-sided)=0.0370  p(Holm)=0.0740
+  RBF_SVM              PR-AUC=0.6792 [0.5674, 0.7780]  delta=+0.1227  p(one-sided)=0.0050  p(Holm)=0.0150  *
+  DecisionTree         PR-AUC=0.6542 [0.5328, 0.7648]  delta=+0.1476  p(one-sided)=0.0005  p(Holm)=0.0050  *
+  LinearSVM            PR-AUC=0.5539 [0.4394, 0.6800]  delta=+0.2479  p(one-sided)=0.0005  p(Holm)=0.0050  *
+  LogReg_ElasticNet    PR-AUC=0.5466 [0.4320, 0.6702]  delta=+0.2552  p(one-sided)=0.0005  p(Holm)=0.0050  *
+  LogReg_L1            PR-AUC=0.5464 [0.4350, 0.6729]  delta=+0.2554  p(one-sided)=0.0005  p(Holm)=0.0050  *
+  LogReg_L2            PR-AUC=0.5453 [0.4330, 0.6713]  delta=+0.2566  p(one-sided)=0.0005  p(Holm)=0.0050  *
+  KNN                  PR-AUC=0.4833 [0.3674, 0.6181]  delta=+0.3186  p(one-sided)=0.0005  p(Holm)=0.0050  *
+  GaussianNB           PR-AUC=0.1813 [0.1288, 0.2628]  delta=+0.6205  p(one-sided)=0.0005  p(Holm)=0.0050  *
+
+======================================================================
+15. FINAL MODEL RANKING
+======================================================================
+                   PR-AUC  ROC-AUC  Macro-F1
+XGBoost            0.8019   0.9747    0.8816
+GradientBoosting   0.7918   0.9525    0.8799
+RandomForest       0.7626   0.9627    0.8461
+RBF_SVM            0.6792   0.9651    0.7853
+DecisionTree       0.6542   0.9088    0.8253
+LinearSVM          0.5539   0.9574    0.7788
+LogReg_ElasticNet  0.5466   0.9591    0.7941
+LogReg_L1          0.5464   0.9594    0.7863
+LogReg_L2          0.5453   0.9592    0.7882
+KNN                0.4833   0.9054    0.7520
+GaussianNB         0.1813   0.8861    0.6158
+
+======================================================================
+16. CLASSIFICATION REPORTS - TOP 3
+======================================================================
+
+=== XGBoost (t=0.7133) ===
+              precision    recall  f1-score   support
+
+      Normal       0.99      1.00      0.99      1932
+     Failure       0.87      0.69      0.77        68
+
+    accuracy                           0.99      2000
+   macro avg       0.93      0.84      0.88      2000
+weighted avg       0.99      0.99      0.99      2000
+
+
+=== GradientBoosting (t=0.2814) ===
+              precision    recall  f1-score   support
+
+      Normal       0.99      0.99      0.99      1932
+     Failure       0.76      0.78      0.77        68
+
+    accuracy                           0.98      2000
+   macro avg       0.87      0.89      0.88      2000
+weighted avg       0.98      0.98      0.98      2000
+
+
+=== RandomForest (t=0.4367) ===
+              precision    recall  f1-score   support
+
+      Normal       0.99      0.99      0.99      1932
+     Failure       0.66      0.75      0.70        68
+
+    accuracy                           0.98      2000
+   macro avg       0.83      0.87      0.85      2000
+weighted avg       0.98      0.98      0.98      2000
+
+
+======================================================================
+17. POST-HOC ANALYSES
+======================================================================
+
+--- 3.1 Failure modes and label noise ---
+      group                      item  n_rows  machine_failure_1  machine_failure_0
+       mode                       TWF      46                 46                  0
+       mode                       HDF     115                115                  0
+       mode                       PWF      95                 95                  0
+       mode                       OSF      98                 98                  0
+       mode                       RNF      19                  1                 18
+consistency             any_mode_flag     348                330                 18
+consistency failure_without_mode_flag       9                  9                  0
+consistency mode_flag_without_failure      18                  0                 18
+consistency       multiple_mode_flags      24                 24                  0
+
+--- 3.2 Logistic-regression coefficients and L1 path ---
+Exactly-zero coefficients at the selected C: LogReg_L2 0/27, LogReg_L1 1/27, LogReg_ElasticNet 0/27
+L1 path (C, non-zero / total):
+         C  n_features  n_nonzero  n_exactly_zero  n_iter  cv_selected
+  0.001000          27          3              24      13        False
+  0.001833          27          5              22      13        False
+  0.003360          27          6              21      19        False
+  0.006158          27         11              16      25        False
+  0.011288          27         14              13      22        False
+  0.020691          27         17              10      24        False
+  0.037927          27         18               9      30        False
+  0.069519          27         21               6      29        False
+  0.127427          27         24               3      41        False
+  0.233572          27         25               2      39        False
+  0.428133          27         26               1      33        False
+  0.784760          27         27               0      47        False
+  1.000000          27         26               1      42         True
+  1.438450          27         26               1      38        False
+  2.636651          27         27               0      64        False
+  4.832930          27         27               0      58        False
+  8.858668          27         27               0      49        False
+ 16.237767          27         27               0      61        False
+ 29.763514          27         27               0      59        False
+ 54.555948          27         27               0      57        False
+100.000000          27         27               0      55        False
+
+--- 3.4 Confusion matrices of all models ---
+
+--- 3.5 Error analysis by failure mode ---
+            model  TP  FP  FN  fp_on_flagged_negatives  recall_TWF  recall_HDF  recall_PWF  recall_OSF  recall_RNF  recall_no_flag
+          XGBoost  47   7  21                        0         0.1        0.76        0.77        1.00         NaN             0.0
+ GradientBoosting  53  17  15                        0         0.1        0.90        0.92        1.00         NaN             0.0
+     RandomForest  51  26  17                        1         0.1        0.83        0.92        1.00         NaN             0.0
+          RBF_SVM  41  31  27                        1         0.1        0.79        0.54        0.69         NaN             0.0
+     DecisionTree  40  13  28                        0         0.0        0.79        0.54        0.69         NaN             0.0
+        LinearSVM  41  34  27                        1         0.1        0.66        0.85        0.75         NaN             0.0
+LogReg_ElasticNet  49  45  19                        1         0.2        0.79        0.92        0.88         NaN             0.0
+        LogReg_L1  49  49  19                        1         0.2        0.83        0.85        0.88         NaN             0.0
+        LogReg_L2  49  48  19                        1         0.2        0.83        0.85        0.88         NaN             0.0
+              KNN  33  26  35                        1         0.0        0.45        0.46        0.88         NaN             0.0
+       GaussianNB  33 137  35                        1         0.3        0.28        0.85        0.81         NaN             0.0
+Test failures per mode: TWF 10, HDF 29, PWF 13, OSF 16, RNF 0, no_flag 2
+False negatives by mode:
+                  TWF  HDF  PWF  OSF  RNF  no_flag  total_FN
+XGBoost             9    7    3    0    0        2        21
+GradientBoosting    9    3    1    0    0        2        15
+
+--- 3.3 Gaussian Naive Bayes diagnosis ---
+                                     check      value                                    note
+       pearson_r_air_vs_process_temp_train   0.876110          raw training set, both classes
+pearson_r_air_vs_process_temp_train_class0   0.877780               within class 0 (n = 7729)
+pearson_r_air_vs_process_temp_train_class1   0.845928                within class 1 (n = 271)
+   max_abs_r_between_model_features_class0   0.891320    27 pipeline features, within class 0
+       n_feature_pairs_abs_r_gt_0.9_class0   0.000000            of 351 pairs, within class 0
+   max_abs_r_between_model_features_class1   0.904051    27 pipeline features, within class 1
+       n_feature_pairs_abs_r_gt_0.9_class1   1.000000            of 351 pairs, within class 1
+                                   test_TP  33.000000 GaussianNB at its CV-selected threshold
+                                   test_FP 137.000000 GaussianNB at its CV-selected threshold
+                                   test_FN  35.000000 GaussianNB at its CV-selected threshold
+                           test_recall_TWF   0.300000             3/10 test failures detected
+                           test_recall_HDF   0.275862             8/29 test failures detected
+                           test_recall_PWF   0.846154            11/13 test failures detected
+                           test_recall_OSF   0.812500            13/16 test failures detected
+                           test_recall_RNF        NaN              0/0 test failures detected
+                       test_recall_no_flag   0.000000              0/2 test failures detected
+
+--- 3.6 Feature-importance agreement across model families ---
+Rank of each raw variable (1 = most important):
+variable           Air temperature [K]  Process temperature [K]  Rotational speed [rpm]  Tool wear [min]  Torque [Nm]  Type
+model                                                                                                                      
+LogReg_L2                            1                        2                       3                5            4     6
+LogReg_L1                            1                        2                       3                5            4     6
+LogReg_ElasticNet                    1                        3                       2                5            4     6
+LinearSVM                            1                        2                       4                5            3     6
+RBF_SVM                              1                        4                       2                5            3     6
+KNN                                  3                        5                       2                4            1     6
+GaussianNB                           4                        6                       2                3            1     5
+DecisionTree                         2                        4                       3                5            1     6
+RandomForest                         3                        5                       2                4            1     6
+GradientBoosting                     3                        5                       2                4            1     6
+XGBoost                              2                        5                       3                4            1     6
+Spearman rank correlation by family pair:
+               family_a                family_b  n_pairs  rho_min  rho_max  rho_mean
+                 Linear                  Linear        6     0.83     1.00      0.93
+                 Linear Kernel / instance-based        8     0.31     0.94      0.61
+                 Linear           Probabilistic        4    -0.14     0.09     -0.07
+                 Linear              Tree-based       16     0.31     0.71      0.47
+Kernel / instance-based Kernel / instance-based        1     0.71     0.71      0.71
+Kernel / instance-based           Probabilistic        2     0.37     0.89      0.63
+Kernel / instance-based              Tree-based        8     0.71     1.00      0.86
+          Probabilistic              Tree-based        4     0.60     0.89      0.79
+             Tree-based              Tree-based        6     0.89     1.00      0.93
+
+--- 3.7 Failure rules vs importance ranking ---
+mode                variable  n_failures_dataset  n_failures_test  rank_LogReg_L2  rank_LogReg_L1  rank_LogReg_ElasticNet  rank_LinearSVM  rank_RBF_SVM  rank_KNN  rank_GaussianNB  rank_DecisionTree  rank_RandomForest  rank_GradientBoosting  rank_XGBoost  rank_median  rank_best  rank_worst  recall_XGBoost  recall_GradientBoosting
+ HDF     Air temperature [K]                 115               29               1               1                       1               1             1         3                4                  2                  3                      3             2          2.0          1           4        0.758621                 0.896552
+ HDF Process temperature [K]                 115               29               2               2                       3               2             4         5                6                  4                  5                      5             5          4.0          2           6        0.758621                 0.896552
+ HDF  Rotational speed [rpm]                 115               29               3               3                       2               4             2         2                2                  3                  2                      2             3          2.0          2           4        0.758621                 0.896552
+ PWF             Torque [Nm]                  95               13               4               4                       4               3             3         1                1                  1                  1                      1             1          1.0          1           4        0.769231                 0.923077
+ PWF  Rotational speed [rpm]                  95               13               3               3                       2               4             2         2                2                  3                  2                      2             3          2.0          2           4        0.769231                 0.923077
+ OSF         Tool wear [min]                  98               16               5               5                       5               5             5         4                3                  5                  4                      4             4          5.0          3           5        1.000000                 1.000000
+ OSF             Torque [Nm]                  98               16               4               4                       4               3             3         1                1                  1                  1                      1             1          1.0          1           4        1.000000                 1.000000
+ OSF                    Type                  98               16               6               6                       6               6             6         6                5                  6                  6                      6             6          6.0          5           6        1.000000                 1.000000
+ TWF         Tool wear [min]                  46               10               5               5                       5               5             5         4                3                  5                  4                      4             4          5.0          3           5        0.100000                 0.100000
+ RNF          (none: random)                   1                0            <NA>            <NA>                    <NA>            <NA>          <NA>      <NA>             <NA>               <NA>               <NA>                   <NA>          <NA>          NaN       <NA>        <NA>             NaN                      NaN
+
+======================================================================
+. DONE
+======================================================================
+Outputs: E:\Research\outputs
+Figures: 26 PNGs in E:\Research\outputs\figures
+Wall-clock time: 4619.0 s

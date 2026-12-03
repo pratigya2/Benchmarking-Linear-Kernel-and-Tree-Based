@@ -1,0 +1,17 @@
+check,value,note
+pearson_r_air_vs_process_temp_train,0.8723914606403834,"raw training set, both classes"
+pearson_r_air_vs_process_temp_train_class0,0.8745652431317433,within class 0 (n = 1546)
+pearson_r_air_vs_process_temp_train_class1,0.8335065737626245,within class 1 (n = 54)
+max_abs_r_between_model_features_class0,0.9039213860693514,"27 pipeline features, within class 0"
+n_feature_pairs_abs_r_gt_0.9_class0,2.0,"of 351 pairs, within class 0"
+max_abs_r_between_model_features_class1,0.8826671974877194,"27 pipeline features, within class 1"
+n_feature_pairs_abs_r_gt_0.9_class1,0.0,"of 351 pairs, within class 1"
+test_TP,5.0,GaussianNB at its CV-selected threshold
+test_FP,28.0,GaussianNB at its CV-selected threshold
+test_FN,9.0,GaussianNB at its CV-selected threshold
+test_recall_TWF,0.0,0/3 test failures detected
+test_recall_HDF,0.25,1/4 test failures detected
+test_recall_PWF,0.6666666666666666,2/3 test failures detected
+test_recall_OSF,0.6,3/5 test failures detected
+test_recall_RNF,,0/0 test failures detected
+test_recall_no_flag,,0/0 test failures detected

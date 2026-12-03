@@ -1,0 +1,11 @@
+mode,rule,variable,n_failures_dataset,n_failures_test,rank_LogReg_L2,rank_LogReg_L1,rank_LogReg_ElasticNet,rank_LinearSVM,rank_RBF_SVM,rank_KNN,rank_GaussianNB,rank_DecisionTree,rank_RandomForest,rank_GradientBoosting,rank_XGBoost,rank_median,rank_best,rank_worst,recall_XGBoost,recall_GradientBoosting
+HDF,"process - air temperature < 8.6 K and rotational speed < 1,380 rpm",Air temperature [K],23,4,6,6,6,2,5,5,4,5,5,6,5,5.0,2,6,0.75,0.75
+HDF,"process - air temperature < 8.6 K and rotational speed < 1,380 rpm",Process temperature [K],23,4,3,3,4,3,3,2,5,2,4,4,3,3.0,2,5,0.75,0.75
+HDF,"process - air temperature < 8.6 K and rotational speed < 1,380 rpm",Rotational speed [rpm],23,4,4,5,5,5,4,4,6,6,2,2,2,4.0,2,6,0.75,0.75
+PWF,"power = torque x speed (rad/s) outside 3,500-9,000 W",Torque [Nm],18,3,1,1,1,1,1,1,1,1,1,1,1,1.0,1,1,0.6666666666666666,0.6666666666666666
+PWF,"power = torque x speed (rad/s) outside 3,500-9,000 W",Rotational speed [rpm],18,3,4,5,5,5,4,4,6,6,2,2,2,4.0,2,6,0.6666666666666666,0.6666666666666666
+OSF,"tool wear x torque > 11,000 / 12,000 / 13,000 min*Nm for L / M / H",Tool wear [min],21,5,2,2,2,4,2,6,2,2,3,3,4,2.0,2,6,0.6,0.6
+OSF,"tool wear x torque > 11,000 / 12,000 / 13,000 min*Nm for L / M / H",Torque [Nm],21,5,1,1,1,1,1,1,1,1,1,1,1,1.0,1,1,0.6,0.6
+OSF,"tool wear x torque > 11,000 / 12,000 / 13,000 min*Nm for L / M / H",Type,21,5,5,3,3,6,6,3,3,2,6,5,6,5.0,2,6,0.6,0.6
+TWF,tool replaced or failed at a random tool wear between 200 and 240 min,Tool wear [min],11,3,2,2,2,4,2,6,2,2,3,3,4,2.0,2,6,0.0,0.0
+RNF,"random failure with probability 0.1%, independent of the inputs",(none: random),1,0,,,,,,,,,,,,,,,,

@@ -12,3 +12,5 @@ seaborn==0.13.2
 shap==0.54.1
 xgboost==3.4.1
 pytest==9.2.0
+# Only for tools/build_deck.py (presentation)
+python-pptx==1.0.2

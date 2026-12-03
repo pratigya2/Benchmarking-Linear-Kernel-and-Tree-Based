@@ -1,0 +1,517 @@
+*** FAST MODE: smoke test only, results are not meaningful ***
+
+======================================================================
+1. DATA LOADING & CLEANING
+======================================================================
+Raw shape: (2000, 14)  ->  Cleaned shape: (2000, 7)
+Missing values: 0
+
+======================================================================
+2. EXPLORATORY DATA ANALYSIS
+======================================================================
+Failure rate: 0.0340 (68/2000)
+
+Descriptive statistics:
+       Air temperature [K]  Process temperature [K]  Rotational speed [rpm]  Torque [Nm]  Tool wear [min]
+count              2000.00                  2000.00                 2000.00      2000.00          2000.00
+mean                300.06                   310.04                 1535.21        40.24           107.29
+std                   2.00                     1.48                  176.16         9.96            63.94
+min                 295.50                   305.90                 1168.00        10.70             0.00
+25%                 298.40                   308.90                 1419.00        33.30            50.00
+50%                 300.20                   310.10                 1500.50        40.20           109.00
+75%                 301.60                   311.10                 1609.25        47.30           161.00
+max                 304.40                   313.70                 2678.00        75.40           244.00
+EDA figures saved.
+
+======================================================================
+3. TRAIN / TEST SPLIT
+======================================================================
+Train: 1600 (54 failures)
+Test:  400 (14 failures)
+
+======================================================================
+4. PREPROCESSING
+======================================================================
+Features after interactions: 27
+PCA components for 95% variance: 13
+
+======================================================================
+5. MODEL DEFINITIONS
+======================================================================
+Models to benchmark: 11
+  LogReg_L2: 1 configs x 3 folds
+  LogReg_L1: 1 configs x 3 folds
+  LogReg_ElasticNet: 1 configs x 3 folds
+  LinearSVM: 1 configs x 3 folds
+  RBF_SVM: 1 configs x 3 folds
+  KNN: 1 configs x 3 folds
+  GaussianNB: 1 configs x 3 folds
+  DecisionTree: 1 configs x 3 folds
+  RandomForest: 1 configs x 3 folds
+  GradientBoosting: 1 configs x 3 folds
+  XGBoost: 1 configs x 3 folds
+
+======================================================================
+6. HYPERPARAMETER TUNING
+======================================================================
+
+--- LogReg_L2 ---
+  Best params: {'clf__C': 0.01}
+  Best CV average_precision: 0.5604
+  Time: 38.9s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- LogReg_L1 ---
+  Best params: {'clf__C': 0.01}
+  Best CV average_precision: 0.4966
+  Time: 33.6s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- LogReg_ElasticNet ---
+  Best params: {'clf__C': 0.01, 'clf__l1_ratio': 0.2}
+  Best CV average_precision: 0.5047
+  Time: 42.4s
+  ConvergenceWarnings: 1 in 3 CV fits, 0 in refit
+
+--- LinearSVM ---
+  Best params: {'clf__C': 0.01}
+  Best CV average_precision: 0.5149
+  Time: 36.5s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- RBF_SVM ---
+  Best params: {'clf__C': 0.1, 'clf__gamma': 'scale'}
+  Best CV average_precision: 0.4235
+  Time: 0.9s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- KNN ---
+  Best params: {'clf__n_neighbors': 3, 'clf__weights': 'uniform'}
+  Best CV average_precision: 0.2504
+  Time: 0.6s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- GaussianNB ---
+  Best params: {'clf__var_smoothing': 1e-15}
+  Best CV average_precision: 0.2017
+  Time: 0.2s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- DecisionTree ---
+  Best params: {'clf__max_depth': 3, 'clf__min_samples_leaf': 1}
+  Best CV average_precision: 0.1920
+  Time: 0.3s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- RandomForest ---
+  Best params: {'clf__max_depth': 5, 'clf__min_samples_leaf': 1, 'clf__n_estimators': 100}
+  Best CV average_precision: 0.4209
+  Time: 3.0s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- GradientBoosting ---
+  Best params: {'clf__learning_rate': 0.05, 'clf__max_depth': 3, 'clf__n_estimators': 100, 'clf__subsample': 0.8}
+  Best CV average_precision: 0.5115
+  Time: 4.1s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+--- XGBoost ---
+  Best params: {'clf__learning_rate': 0.05, 'clf__max_depth': 3, 'clf__n_estimators': 100, 'clf__subsample': 0.8}
+  Best CV average_precision: 0.5172
+  Time: 107.2s
+  ConvergenceWarnings: 0 in 3 CV fits, 0 in refit
+
+======================================================================
+7. THRESHOLD SELECTION
+======================================================================
+  LogReg_L2: threshold=0.8234, OOF-F1=0.5455
+  LogReg_L1: threshold=0.7113, OOF-F1=0.5045
+C:\Users\Msi\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+  LogReg_ElasticNet: threshold=0.7815, OOF-F1=0.5082
+  LinearSVM: threshold=0.7281, OOF-F1=0.5143
+  RBF_SVM: threshold=0.6659, OOF-F1=0.4561
+  KNN: threshold=0.3333, OOF-F1=0.3284
+  GaussianNB: threshold=0.3446, OOF-F1=0.3061
+  DecisionTree: threshold=0.9223, OOF-F1=0.3043
+  RandomForest: threshold=0.7185, OOF-F1=0.4554
+  GradientBoosting: threshold=0.7332, OOF-F1=0.5051
+  XGBoost: threshold=0.7653, OOF-F1=0.5000
+
+ConvergenceWarnings per model (CV fits / refit / threshold-selection fits):
+            model  convergence_warnings  refit_convergence_warnings  threshold_convergence_warnings
+        LogReg_L2                     0                           0                               0
+        LogReg_L1                     0                           0                               0
+LogReg_ElasticNet                     1                           0                               1
+        LinearSVM                     0                           0                               0
+          RBF_SVM                     0                           0                               0
+              KNN                     0                           0                               0
+       GaussianNB                     0                           0                               0
+     DecisionTree                     0                           0                               0
+     RandomForest                     0                           0                               0
+ GradientBoosting                     0                           0                               0
+          XGBoost                     0                           0                               0
+
+======================================================================
+8. TEST-SET EVALUATION
+======================================================================
+
+                     PR-AUC   ROC-AUC  Macro-F1  Threshold   TP    FP   FN     TN
+XGBoost            0.477559  0.918394  0.731652   0.765262  7.0   8.0  7.0  378.0
+RBF_SVM            0.475110  0.898224  0.688312   0.665940  6.0  10.0  8.0  376.0
+RandomForest       0.459563  0.912102  0.712520   0.718529  6.0   7.0  8.0  379.0
+KNN                0.417262  0.805699  0.704361   0.333333  9.0  18.0  5.0  368.0
+GradientBoosting   0.411390  0.925241  0.722944   0.733187  7.0   9.0  7.0  377.0
+LinearSVM          0.327729  0.923390  0.660092   0.728149  5.0  10.0  9.0  376.0
+LogReg_L1          0.315684  0.908031  0.703923   0.711345  6.0   8.0  8.0  378.0
+LogReg_L2          0.294317  0.916173  0.681195   0.823376  6.0  11.0  8.0  375.0
+LogReg_ElasticNet  0.292246  0.914323  0.674479   0.781532  6.0  12.0  8.0  374.0
+GaussianNB         0.159172  0.861214  0.581815   0.344607  5.0  28.0  9.0  358.0
+DecisionTree       0.147555  0.773224  0.626517   0.922338  5.0  16.0  9.0  370.0
+Fitted state saved to E:\Research\.deckwork\fast\_state.joblib
+
+======================================================================
+9. ABLATION STUDY
+======================================================================
+  baseline             | LogReg_L2         | average_precision=0.4285 +/- 0.0806 | ConvergenceWarnings=0
+  baseline             | LogReg_L1         | average_precision=0.4599 +/- 0.0745 | ConvergenceWarnings=0
+  baseline             | LogReg_ElasticNet | average_precision=0.4042 +/- 0.1365 | ConvergenceWarnings=3
+  baseline             | LinearSVM         | average_precision=0.4815 +/- 0.1255 | ConvergenceWarnings=0
+  baseline             | RBF_SVM           | average_precision=0.5138 +/- 0.0826 | ConvergenceWarnings=0
+  baseline             | KNN               | average_precision=0.2544 +/- 0.0108 | ConvergenceWarnings=0
+  baseline             | GaussianNB        | average_precision=0.3239 +/- 0.0556 | ConvergenceWarnings=0
+  baseline             | DecisionTree      | average_precision=0.2484 +/- 0.0324 | ConvergenceWarnings=0
+  baseline             | RandomForest      | average_precision=0.5091 +/- 0.1319 | ConvergenceWarnings=0
+  baseline             | GradientBoosting  | average_precision=0.5682 +/- 0.1250 | ConvergenceWarnings=0
+  baseline             | XGBoost           | average_precision=0.5440 +/- 0.1570 | ConvergenceWarnings=0
+  interactions         | LogReg_L2         | average_precision=0.5604 +/- 0.0499 | ConvergenceWarnings=0
+  interactions         | LogReg_L1         | average_precision=0.4966 +/- 0.0564 | ConvergenceWarnings=0
+  interactions         | LogReg_ElasticNet | average_precision=0.5047 +/- 0.1108 | ConvergenceWarnings=1
+  interactions         | LinearSVM         | average_precision=0.5149 +/- 0.0550 | ConvergenceWarnings=0
+  interactions         | RBF_SVM           | average_precision=0.4235 +/- 0.0811 | ConvergenceWarnings=0
+  interactions         | KNN               | average_precision=0.2504 +/- 0.0241 | ConvergenceWarnings=0
+  interactions         | GaussianNB        | average_precision=0.2017 +/- 0.0426 | ConvergenceWarnings=0
+  interactions         | DecisionTree      | average_precision=0.1920 +/- 0.0371 | ConvergenceWarnings=0
+  interactions         | RandomForest      | average_precision=0.4209 +/- 0.0928 | ConvergenceWarnings=0
+  interactions         | GradientBoosting  | average_precision=0.5115 +/- 0.0998 | ConvergenceWarnings=0
+  interactions         | XGBoost           | average_precision=0.5172 +/- 0.1250 | ConvergenceWarnings=0
+  PCA_only             | LogReg_L2         | average_precision=0.3394 +/- 0.0298 | ConvergenceWarnings=0
+  PCA_only             | LogReg_L1         | average_precision=0.3292 +/- 0.0631 | ConvergenceWarnings=0
+  PCA_only             | LogReg_ElasticNet | average_precision=0.3602 +/- 0.0286 | ConvergenceWarnings=2
+  PCA_only             | LinearSVM         | average_precision=0.3445 +/- 0.0720 | ConvergenceWarnings=0
+  PCA_only             | RBF_SVM           | average_precision=0.5141 +/- 0.1120 | ConvergenceWarnings=0
+  PCA_only             | KNN               | average_precision=0.2811 +/- 0.0416 | ConvergenceWarnings=0
+  PCA_only             | GaussianNB        | average_precision=0.4099 +/- 0.0835 | ConvergenceWarnings=0
+  PCA_only             | DecisionTree      | average_precision=0.2608 +/- 0.0435 | ConvergenceWarnings=0
+  PCA_only             | RandomForest      | average_precision=0.5008 +/- 0.0224 | ConvergenceWarnings=0
+  PCA_only             | GradientBoosting  | average_precision=0.5307 +/- 0.0219 | ConvergenceWarnings=0
+  PCA_only             | XGBoost           | average_precision=0.5693 +/- 0.0789 | ConvergenceWarnings=0
+  interactions+PCA     | LogReg_L2         | average_precision=0.5230 +/- 0.0956 | ConvergenceWarnings=0
+  interactions+PCA     | LogReg_L1         | average_precision=0.4957 +/- 0.0862 | ConvergenceWarnings=0
+  interactions+PCA     | LogReg_ElasticNet | average_precision=0.4978 +/- 0.0917 | ConvergenceWarnings=2
+  interactions+PCA     | LinearSVM         | average_precision=0.4787 +/- 0.0997 | ConvergenceWarnings=0
+  interactions+PCA     | RBF_SVM           | average_precision=0.4167 +/- 0.0995 | ConvergenceWarnings=0
+  interactions+PCA     | KNN               | average_precision=0.2680 +/- 0.0513 | ConvergenceWarnings=0
+  interactions+PCA     | GaussianNB        | average_precision=0.2760 +/- 0.0807 | ConvergenceWarnings=0
+  interactions+PCA     | DecisionTree      | average_precision=0.1854 +/- 0.0439 | ConvergenceWarnings=0
+  interactions+PCA     | RandomForest      | average_precision=0.4673 +/- 0.0779 | ConvergenceWarnings=0
+  interactions+PCA     | GradientBoosting  | average_precision=0.4648 +/- 0.0980 | ConvergenceWarnings=0
+  interactions+PCA     | XGBoost           | average_precision=0.4786 +/- 0.1109 | ConvergenceWarnings=0
+
+Mean CV PR-AUC:
+model             LogReg_L2  LogReg_L1  LogReg_ElasticNet  LinearSVM  RBF_SVM     KNN  GaussianNB  DecisionTree  RandomForest  GradientBoosting  XGBoost
+config                                                                                                                                                  
+baseline             0.4285     0.4599             0.4042     0.4815   0.5138  0.2544      0.3239        0.2484        0.5091            0.5682   0.5440
+interactions         0.5604     0.4966             0.5047     0.5149   0.4235  0.2504      0.2017        0.1920        0.4209            0.5115   0.5172
+PCA_only             0.3394     0.3292             0.3602     0.3445   0.5141  0.2811      0.4099        0.2608        0.5008            0.5307   0.5693
+interactions+PCA     0.5230     0.4957             0.4978     0.4787   0.4167  0.2680      0.2760        0.1854        0.4673            0.4648   0.4786
+
+Std over folds:
+model             LogReg_L2  LogReg_L1  LogReg_ElasticNet  LinearSVM  RBF_SVM     KNN  GaussianNB  DecisionTree  RandomForest  GradientBoosting  XGBoost
+config                                                                                                                                                  
+baseline             0.0806     0.0745             0.1365     0.1255   0.0826  0.0108      0.0556        0.0324        0.1319            0.1250   0.1570
+interactions         0.0499     0.0564             0.1108     0.0550   0.0811  0.0241      0.0426        0.0371        0.0928            0.0998   0.1250
+PCA_only             0.0298     0.0631             0.0286     0.0720   0.1120  0.0416      0.0835        0.0435        0.0224            0.0219   0.0789
+interactions+PCA     0.0956     0.0862             0.0917     0.0997   0.0995  0.0513      0.0807        0.0439        0.0779            0.0980   0.1109
+
+======================================================================
+10. SMOTE vs CLASS_WEIGHT
+======================================================================
+  LogReg_L2         | class_weight=0.5604 | SMOTE=0.5308 | diff=-0.0296 | ConvergenceWarnings=0
+  RandomForest      | class_weight=0.4209 | SMOTE=0.4274 | diff=+0.0065 | ConvergenceWarnings=0
+  GradientBoosting  | class_weight=0.5115 | SMOTE=0.4877 | diff=-0.0238 | ConvergenceWarnings=0
+  XGBoost           | class_weight=0.5172 | SMOTE=0.4761 | diff=-0.0410 | ConvergenceWarnings=0
+
+======================================================================
+11. EVALUATION PLOTS
+======================================================================
+Evaluation plots saved.
+
+======================================================================
+12. CALIBRATION ANALYSIS
+======================================================================
+Calibration plot excludes LinearSVM, RBF_SVM: decision_function scores are not probabilities.
+Calibration plot saved.
+
+======================================================================
+13. FEATURE IMPORTANCE
+======================================================================
+LogReg L2 coefficients (top 15):
+                                   feature      coef  abs_coef
+                           Tool wear [min]  0.592434  0.592434
+        Rotational speed [rpm] Torque [Nm] -0.549010  0.549010
+                               Torque [Nm]  0.476810  0.476810
+                       Air temperature [K]  0.344626  0.344626
+Air temperature [K] Rotational speed [rpm] -0.321063  0.321063
+                        Type_L Torque [Nm]  0.295223  0.295223
+                Type_L Air temperature [K]  0.227654  0.227654
+           Air temperature [K] Torque [Nm]  0.208592  0.208592
+                    Rotational speed [rpm] -0.204325  0.204325
+                    Type_L Tool wear [min]  0.197143  0.197143
+             Type_L Rotational speed [rpm] -0.194099  0.194099
+       Process temperature [K] Torque [Nm] -0.188909  0.188909
+                Type_M Air temperature [K]  0.153814  0.153814
+            Type_L Process temperature [K]  0.135375  0.135375
+                   Process temperature [K] -0.128377  0.128377
+
+RandomForest - top 10 (Gini):
+                                   feature  importance
+        Rotational speed [rpm] Torque [Nm]    0.168311
+                               Torque [Nm]    0.109879
+                    Rotational speed [rpm]    0.107003
+               Torque [Nm] Tool wear [min]    0.085962
+                           Tool wear [min]    0.076844
+    Rotational speed [rpm] Tool wear [min]    0.070759
+             Type_L Rotational speed [rpm]    0.057945
+           Air temperature [K] Torque [Nm]    0.045927
+Air temperature [K] Rotational speed [rpm]    0.040834
+                        Type_L Torque [Nm]    0.036875
+
+GradientBoosting - top 10 (Gini):
+                                   feature  importance
+        Rotational speed [rpm] Torque [Nm]    0.277718
+                           Tool wear [min]    0.195367
+                    Rotational speed [rpm]    0.127169
+                               Torque [Nm]    0.096954
+               Torque [Nm] Tool wear [min]    0.055927
+Air temperature [K] Rotational speed [rpm]    0.044877
+           Air temperature [K] Torque [Nm]    0.030624
+    Rotational speed [rpm] Tool wear [min]    0.029620
+                       Air temperature [K]    0.022494
+             Type_M Rotational speed [rpm]    0.017238
+
+XGBoost - top 10 (Gini):
+                                   feature  importance
+        Rotational speed [rpm] Torque [Nm]    0.157296
+                    Rotational speed [rpm]    0.124799
+                           Tool wear [min]    0.075873
+                               Torque [Nm]    0.063379
+             Type_L Rotational speed [rpm]    0.058101
+           Air temperature [K] Torque [Nm]    0.040411
+               Torque [Nm] Tool wear [min]    0.040027
+    Rotational speed [rpm] Tool wear [min]    0.039273
+                       Air temperature [K]    0.037683
+Air temperature [K] Rotational speed [rpm]    0.036603
+
+Permutation importance (XGBoost):
+                                       feature  importance_mean  importance_std
+            Rotational speed [rpm] Torque [Nm]         0.182863        0.073680
+                               Tool wear [min]         0.099256        0.034546
+                                   Torque [Nm]         0.087436        0.050698
+Process temperature [K] Rotational speed [rpm]         0.049183        0.025558
+                 Type_L Rotational speed [rpm]         0.032084        0.024175
+                           Air temperature [K]         0.026282        0.038398
+                   Torque [Nm] Tool wear [min]         0.022469        0.022411
+       Process temperature [K] Tool wear [min]         0.019871        0.009023
+                       Process temperature [K]         0.013497        0.017338
+                Type_L Process temperature [K]         0.009682        0.018728
+                        Type_M Tool wear [min]         0.009029        0.012484
+           Air temperature [K] Tool wear [min]         0.006814        0.007666
+   Air temperature [K] Process temperature [K]         0.006662        0.020194
+                 Type_M Rotational speed [rpm]         0.006034        0.014130
+                            Type_M Torque [Nm]         0.005843        0.008941
+SHAP skipped (--fast).
+
+======================================================================
+14. STATISTICAL SIGNIFICANCE
+======================================================================
+Test PR-AUC with bootstrap 95% CI (200 paired resamples, seed 42).
+Paired test of XGBoost vs each other model: one-sided (H1: XGBoost > other), Holm-corrected over 10 comparisons.
+  XGBoost              PR-AUC=0.4776 [0.2014, 0.7054]
+  RBF_SVM              PR-AUC=0.4751 [0.2140, 0.7058]  delta=+0.0024  p(one-sided)=0.4179  p(Holm)=0.7363
+  RandomForest         PR-AUC=0.4596 [0.2275, 0.6937]  delta=+0.0180  p(one-sided)=0.3682  p(Holm)=0.7363
+  KNN                  PR-AUC=0.4173 [0.1508, 0.6578]  delta=+0.0603  p(one-sided)=0.1741  p(Holm)=0.5672
+  GradientBoosting     PR-AUC=0.4114 [0.2097, 0.6791]  delta=+0.0662  p(one-sided)=0.1144  p(Holm)=0.5672
+  LinearSVM            PR-AUC=0.3277 [0.1538, 0.6170]  delta=+0.1498  p(one-sided)=0.0995  p(Holm)=0.5672
+  LogReg_L1            PR-AUC=0.3157 [0.1531, 0.6065]  delta=+0.1619  p(one-sided)=0.0945  p(Holm)=0.5672
+  LogReg_L2            PR-AUC=0.2943 [0.1330, 0.5755]  delta=+0.1832  p(one-sided)=0.0398  p(Holm)=0.3184
+  LogReg_ElasticNet    PR-AUC=0.2922 [0.1426, 0.5658]  delta=+0.1853  p(one-sided)=0.0448  p(Holm)=0.3184
+  GaussianNB           PR-AUC=0.1592 [0.0741, 0.3381]  delta=+0.3184  p(one-sided)=0.0100  p(Holm)=0.0896
+  DecisionTree         PR-AUC=0.1476 [0.0537, 0.3013]  delta=+0.3300  p(one-sided)=0.0050  p(Holm)=0.0498  *
+
+======================================================================
+15. FINAL MODEL RANKING
+======================================================================
+                   PR-AUC  ROC-AUC  Macro-F1
+XGBoost            0.4776   0.9184    0.7317
+RBF_SVM            0.4751   0.8982    0.6883
+RandomForest       0.4596   0.9121    0.7125
+KNN                0.4173   0.8057    0.7044
+GradientBoosting   0.4114   0.9252    0.7229
+LinearSVM          0.3277   0.9234    0.6601
+LogReg_L1          0.3157   0.9080    0.7039
+LogReg_L2          0.2943   0.9162    0.6812
+LogReg_ElasticNet  0.2922   0.9143    0.6745
+GaussianNB         0.1592   0.8612    0.5818
+DecisionTree       0.1476   0.7732    0.6265
+
+======================================================================
+16. CLASSIFICATION REPORTS - TOP 3
+======================================================================
+
+=== XGBoost (t=0.7653) ===
+              precision    recall  f1-score   support
+
+      Normal       0.98      0.98      0.98       386
+     Failure       0.47      0.50      0.48        14
+
+    accuracy                           0.96       400
+   macro avg       0.72      0.74      0.73       400
+weighted avg       0.96      0.96      0.96       400
+
+
+=== RBF_SVM (t=0.6659) ===
+              precision    recall  f1-score   support
+
+      Normal       0.98      0.97      0.98       386
+     Failure       0.38      0.43      0.40        14
+
+    accuracy                           0.95       400
+   macro avg       0.68      0.70      0.69       400
+weighted avg       0.96      0.95      0.96       400
+
+
+=== RandomForest (t=0.7185) ===
+              precision    recall  f1-score   support
+
+      Normal       0.98      0.98      0.98       386
+     Failure       0.46      0.43      0.44        14
+
+    accuracy                           0.96       400
+   macro avg       0.72      0.71      0.71       400
+weighted avg       0.96      0.96      0.96       400
+
+
+======================================================================
+17. POST-HOC ANALYSES
+======================================================================
+
+--- 3.1 Failure modes and label noise ---
+      group                      item  n_rows  machine_failure_1  machine_failure_0
+       mode                       TWF      11                 11                  0
+       mode                       HDF      23                 23                  0
+       mode                       PWF      18                 18                  0
+       mode                       OSF      21                 21                  0
+       mode                       RNF       3                  1                  2
+consistency             any_mode_flag      69                 67                  2
+consistency failure_without_mode_flag       1                  1                  0
+consistency mode_flag_without_failure       2                  0                  2
+consistency       multiple_mode_flags       7                  7                  0
+
+--- 3.2 Logistic-regression coefficients and L1 path ---
+Exactly-zero coefficients at the selected C: LogReg_L2 0/27, LogReg_L1 21/27, LogReg_ElasticNet 13/27
+L1 path (C, non-zero / total):
+         C  n_features  n_nonzero  n_exactly_zero  n_iter  cv_selected
+  0.001000          27          0              27       0        False
+  0.010000          27          6              21      17         True
+  0.017783          27          6              21      20        False
+  0.316228          27         20               7      43        False
+  5.623413          27         27               0      76        False
+100.000000          27         27               0      80        False
+
+--- 3.4 Confusion matrices of all models ---
+
+--- 3.5 Error analysis by failure mode ---
+            model  TP  FP  FN  fp_on_flagged_negatives  recall_TWF  recall_HDF  recall_PWF  recall_OSF  recall_RNF  recall_no_flag
+          XGBoost   7   8   7                        1         0.0        0.75        0.67         0.6         NaN             NaN
+          RBF_SVM   6  10   8                        1         0.0        0.75        0.33         0.6         NaN             NaN
+     RandomForest   6   7   8                        0         0.0        0.75        0.33         0.6         NaN             NaN
+              KNN   9  18   5                        1         0.0        1.00        0.67         0.8         NaN             NaN
+ GradientBoosting   7   9   7                        1         0.0        0.75        0.67         0.6         NaN             NaN
+        LinearSVM   5  10   9                        1         0.0        0.75        0.67         0.2         NaN             NaN
+        LogReg_L1   6   8   8                        1         0.0        0.50        0.67         0.6         NaN             NaN
+        LogReg_L2   6  11   8                        1         0.0        0.75        0.67         0.4         NaN             NaN
+LogReg_ElasticNet   6  12   8                        1         0.0        0.75        0.67         0.4         NaN             NaN
+       GaussianNB   5  28   9                        1         0.0        0.25        0.67         0.6         NaN             NaN
+     DecisionTree   5  16   9                        1         0.0        0.75        0.67         0.2         NaN             NaN
+Test failures per mode: TWF 3, HDF 4, PWF 3, OSF 5, RNF 0, no_flag 0
+False negatives by mode:
+                  TWF  HDF  PWF  OSF  RNF  no_flag  total_FN
+XGBoost             3    1    1    2    0        0         7
+GradientBoosting    3    1    1    2    0        0         7
+
+--- 3.3 Gaussian Naive Bayes diagnosis ---
+                                     check     value                                    note
+       pearson_r_air_vs_process_temp_train  0.872391          raw training set, both classes
+pearson_r_air_vs_process_temp_train_class0  0.874565               within class 0 (n = 1546)
+pearson_r_air_vs_process_temp_train_class1  0.833507                 within class 1 (n = 54)
+   max_abs_r_between_model_features_class0  0.903921    27 pipeline features, within class 0
+       n_feature_pairs_abs_r_gt_0.9_class0  2.000000            of 351 pairs, within class 0
+   max_abs_r_between_model_features_class1  0.882667    27 pipeline features, within class 1
+       n_feature_pairs_abs_r_gt_0.9_class1  0.000000            of 351 pairs, within class 1
+                                   test_TP  5.000000 GaussianNB at its CV-selected threshold
+                                   test_FP 28.000000 GaussianNB at its CV-selected threshold
+                                   test_FN  9.000000 GaussianNB at its CV-selected threshold
+                           test_recall_TWF  0.000000              0/3 test failures detected
+                           test_recall_HDF  0.250000              1/4 test failures detected
+                           test_recall_PWF  0.666667              2/3 test failures detected
+                           test_recall_OSF  0.600000              3/5 test failures detected
+                           test_recall_RNF       NaN              0/0 test failures detected
+                       test_recall_no_flag       NaN              0/0 test failures detected
+
+--- 3.6 Feature-importance agreement across model families ---
+Rank of each raw variable (1 = most important):
+variable           Air temperature [K]  Process temperature [K]  Rotational speed [rpm]  Tool wear [min]  Torque [Nm]  Type
+model                                                                                                                      
+LogReg_L2                            6                        3                       4                2            1     5
+LogReg_L1                            6                        3                       5                2            1     3
+LogReg_ElasticNet                    6                        4                       5                2            1     3
+LinearSVM                            2                        3                       5                4            1     6
+RBF_SVM                              5                        3                       4                2            1     6
+KNN                                  5                        2                       4                6            1     3
+GaussianNB                           4                        5                       6                2            1     3
+DecisionTree                         5                        2                       6                2            1     2
+RandomForest                         5                        4                       2                3            1     6
+GradientBoosting                     6                        4                       2                3            1     5
+XGBoost                              5                        3                       2                4            1     6
+Spearman rank correlation by family pair:
+               family_a                family_b  n_pairs  rho_min  rho_max  rho_mean
+                 Linear                  Linear        6     0.14     0.99      0.58
+                 Linear Kernel / instance-based        8     0.31     0.94      0.55
+                 Linear           Probabilistic        4     0.37     0.83      0.63
+                 Linear              Tree-based       16     0.20     0.89      0.57
+Kernel / instance-based Kernel / instance-based        1     0.26     0.26      0.26
+Kernel / instance-based           Probabilistic        2     0.14     0.49      0.31
+Kernel / instance-based              Tree-based        8     0.26     0.83      0.58
+          Probabilistic              Tree-based        4     0.03     0.82      0.33
+             Tree-based              Tree-based        6     0.21     0.94      0.59
+
+--- 3.7 Failure rules vs importance ranking ---
+mode                variable  n_failures_dataset  n_failures_test  rank_LogReg_L2  rank_LogReg_L1  rank_LogReg_ElasticNet  rank_LinearSVM  rank_RBF_SVM  rank_KNN  rank_GaussianNB  rank_DecisionTree  rank_RandomForest  rank_GradientBoosting  rank_XGBoost  rank_median  rank_best  rank_worst  recall_XGBoost  recall_GradientBoosting
+ HDF     Air temperature [K]                  23                4               6               6                       6               2             5         5                4                  5                  5                      6             5          5.0          2           6        0.750000                 0.750000
+ HDF Process temperature [K]                  23                4               3               3                       4               3             3         2                5                  2                  4                      4             3          3.0          2           5        0.750000                 0.750000
+ HDF  Rotational speed [rpm]                  23                4               4               5                       5               5             4         4                6                  6                  2                      2             2          4.0          2           6        0.750000                 0.750000
+ PWF             Torque [Nm]                  18                3               1               1                       1               1             1         1                1                  1                  1                      1             1          1.0          1           1        0.666667                 0.666667
+ PWF  Rotational speed [rpm]                  18                3               4               5                       5               5             4         4                6                  6                  2                      2             2          4.0          2           6        0.666667                 0.666667
+ OSF         Tool wear [min]                  21                5               2               2                       2               4             2         6                2                  2                  3                      3             4          2.0          2           6        0.600000                 0.600000
+ OSF             Torque [Nm]                  21                5               1               1                       1               1             1         1                1                  1                  1                      1             1          1.0          1           1        0.600000                 0.600000
+ OSF                    Type                  21                5               5               3                       3               6             6         3                3                  2                  6                      5             6          5.0          2           6        0.600000                 0.600000
+ TWF         Tool wear [min]                  11                3               2               2                       2               4             2         6                2                  2                  3                      3             4          2.0          2           6        0.000000                 0.000000
+ RNF          (none: random)                   1                0            <NA>            <NA>                    <NA>            <NA>          <NA>      <NA>             <NA>               <NA>               <NA>                   <NA>          <NA>          NaN       <NA>        <NA>             NaN                      NaN
+
+======================================================================
+. DONE
+======================================================================
+Outputs: E:\Research\.deckwork\fast
+Figures: 24 PNGs in E:\Research\.deckwork\fast\figures
+Wall-clock time: 340.3 s

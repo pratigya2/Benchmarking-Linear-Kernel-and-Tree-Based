@@ -1,0 +1,7 @@
+C,n_features,n_nonzero,n_exactly_zero,n_iter,cv_selected
+0.001,27,0,27,0,False
+0.01,27,6,21,17,True
+0.01778279410038923,27,6,21,20,False
+0.31622776601683794,27,20,7,43,False
+5.623413251903491,27,27,0,76,False
+100.0,27,27,0,80,False
